@@ -1,16 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="540mm" height="540mm" viewBox="0 0 540 540" fill="none" stroke="#ff0000" stroke-width="0.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="460mm" height="600mm" viewBox="0 0 460 600" fill="none" stroke="#ff0000" stroke-width="0.1">
   <!-- Small tray -->
   <rect id="small-base" x="5" y="5" width="215" height="147"/>
-  <rect id="small-side-1" x="231" y="322" width="145" height="61"/>
-  <rect id="small-side-2" x="381" y="322" width="145" height="61"/>
-  <rect id="small-back" x="305" y="396" width="217" height="57"/>
+  <rect id="small-side-1" x="5" y="388" width="145" height="61"/>
+  <rect id="small-side-2" x="155" y="388" width="145" height="61"/>
+  <rect id="small-back" x="5" y="317" width="217" height="57"/>
   <!-- Large tray -->
   <rect id="large-base" x="225" y="5" width="217" height="149"/>
-  <rect id="large-side-1" x="5" y="396" width="145" height="65"/>
-  <rect id="large-side-2" x="155" y="396" width="145" height="65"/>
-  <rect id="large-back" x="5" y="466" width="221" height="65"/>
-  <!-- Case (dimensions assumed) -->
-  <rect id="case-bottom-1" x="5" y="164" width="221" height="153"/>
-  <rect id="case-bottom-2" x="231" y="164" width="221" height="153"/>
-  <rect id="case-spine" x="5" y="322" width="221" height="69"/>
+  <rect id="large-side-1" x="5" y="455" width="145" height="65"/>
+  <rect id="large-side-2" x="155" y="455" width="145" height="65"/>
+  <rect id="large-back" x="227" y="317" width="221" height="65"/>
+  <!-- Case cover sides: large tray length + 4mm by width + 2mm -->
+  <rect id="case-cover-side-1" x="5" y="160" width="221" height="151"/>
+  <rect id="case-cover-side-2" x="231" y="160" width="221" height="151"/>
+  <!-- Spine: same length as case cover sides by large tray height -->
+  <rect id="case-spine" x="5" y="526" width="221" height="65"/>
 </svg>

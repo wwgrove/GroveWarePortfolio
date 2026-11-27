@@ -1,17 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="460mm" height="600mm" viewBox="0 0 460 600" fill="none" stroke="#ff0000" stroke-width="0.1">
-  <!-- Small tray -->
-  <rect id="small-base" x="5" y="5" width="215" height="147"/>
-  <rect id="small-side-1" x="5" y="388" width="145" height="61"/>
-  <rect id="small-side-2" x="155" y="388" width="145" height="61"/>
-  <rect id="small-back" x="5" y="317" width="217" height="57"/>
-  <!-- Large tray -->
-  <rect id="large-base" x="225" y="5" width="217" height="149"/>
-  <rect id="large-side-1" x="5" y="455" width="145" height="65"/>
-  <rect id="large-side-2" x="155" y="455" width="145" height="65"/>
-  <rect id="large-back" x="227" y="317" width="221" height="65"/>
-  <!-- Case cover sides: large tray length + 4mm by width + 2mm -->
-  <rect id="case-cover-side-1" x="5" y="160" width="221" height="151"/>
-  <rect id="case-cover-side-2" x="231" y="160" width="221" height="151"/>
-  <!-- Spine: same length as case cover sides by large tray height -->
-  <rect id="case-spine" x="5" y="526" width="221" height="65"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="24in" height="18in" viewBox="0 0 609.6 457.2">
+  <g id="cut-lines" fill="none" stroke="#ff0000" stroke-width="0.1">
+    <rect id="case-cover-side-2" x="10" y="10" width="152.5" height="222.5"/>
+    <rect id="small-base" x="10" y="236.5" width="216.5" height="148.5"/>
+    <rect id="case-cover-side-1" x="166.5" y="10" width="152.5" height="222.5"/>
+    <rect id="large-base" x="230.5" y="236.5" width="218.5" height="150.5"/>
+    <rect id="case-spine" x="323" y="10" width="66.5" height="222.5"/>
+    <rect id="small-back" x="393.5" y="10" width="58.5" height="218.5"/>
+    <rect id="large-back" x="456" y="10" width="66.5" height="222.5"/>
+    <rect id="large-side-1" x="453" y="236.5" width="146.5" height="66.5"/>
+    <rect id="large-side-2" x="526.5" y="10" width="66.5" height="146.5"/>
+    <rect id="small-side-1" x="453" y="307" width="146.5" height="62.5"/>
+    <rect id="small-side-2" x="453" y="373.5" width="146.5" height="62.5"/>
+  </g>
+  <g id="engraving-labels" fill="#0000ff" stroke="none" font-family="Arial, sans-serif" font-size="3">
+    <text x="13" y="229.5">Case cover side 2</text>
+    <text x="13" y="382">Small tray base</text>
+    <text x="169.5" y="229.5">Case cover side 1</text>
+    <text x="233.5" y="384">Large tray base</text>
+    <text x="326" y="229.5">Case spine</text>
+    <text x="396.5" y="225.5">Small back wall</text>
+    <text x="459" y="229.5">Large back wall</text>
+    <text x="456" y="300">Large side wall 1</text>
+    <text x="529.5" y="153.5">Large side wall 2</text>
+    <text x="456" y="366.5">Small side wall 1</text>
+    <text x="456" y="433">Small side wall 2</text>
+  </g>
 </svg>

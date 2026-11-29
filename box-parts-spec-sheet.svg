@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297">
+  <rect width="210" height="297" fill="white"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#17212b">
+    <text x="12" y="13" font-size="5" font-weight="bold">BOX PARTS IDENTIFICATION SHEET</text>
+    <text x="12" y="19" font-size="2.8">Measurements match box_parts.svg, including the extra 1.5 mm per dimension.</text>
+    <text x="12" y="24" font-size="2.8">Use a cm ruler. 0.05 cm = 0.5 mm (half a small millimetre mark).</text>
+    <text x="12" y="28.5" font-size="2.8">Diagrams are scaled down: measure the actual pieces, not the drawing.</text>
+
+    <text x="12" y="37" font-size="3.6" font-weight="bold">1. LARGE FLAT PIECES — stack 4</text>
+    <text x="12" y="41.5" font-size="2.7">Align top-left corners; largest pieces go underneath.</text>
+    <g fill="none" stroke-width="0.8">
+      <rect x="12" y="45" width="100.125" height="68.625" stroke="#dc2626"/>
+      <rect x="12" y="45" width="98.325" height="67.725" stroke="#167340"/>
+      <rect x="12" y="45" width="97.425" height="66.825" stroke="#1d4ed8"/>
+    </g>
+    <g font-size="2.8">
+      <text x="12" y="118">Top and left edges overlap; compare bottom and right edges.</text>
+      <text x="12" y="123">Lengths differ by only 2–4 mm.</text>
+      <text x="119" y="51" fill="#dc2626" font-weight="bold">RED — 2 pieces</text>
+      <text x="119" y="55">Case cover sides</text>
+      <text x="119" y="59" font-weight="bold">22.25 × 15.25 cm</text>
+      <text x="119" y="69" fill="#167340" font-weight="bold">GREEN — 1 piece</text>
+      <text x="119" y="73">Large tray base</text>
+      <text x="119" y="77" font-weight="bold">21.85 × 15.05 cm</text>
+      <text x="119" y="87" fill="#1d4ed8" font-weight="bold">BLUE — 1 piece</text>
+      <text x="119" y="91">Small tray base</text>
+      <text x="119" y="95" font-weight="bold">21.65 × 14.85 cm</text>
+    </g>
+
+    <line x1="12" y1="127" x2="198" y2="127" stroke="#ccd4dc" stroke-width="0.3"/>
+    <text x="12" y="134" font-size="3.6" font-weight="bold">2. LONG WALLS AND SPINE — stack 3</text>
+    <text x="12" y="138.5" font-size="2.7">Align top-left corners; largest pieces go underneath.</text>
+    <g fill="none" stroke-width="0.8">
+      <rect x="12" y="142" width="100.125" height="29.925" stroke="#dc2626"/>
+      <rect x="12" y="142" width="98.325" height="26.325" stroke="#1d4ed8"/>
+    </g>
+    <g font-size="2.8">
+      <text x="12" y="177">The two red-size pieces are interchangeable until assigned.</text>
+      <text x="119" y="148" fill="#dc2626" font-weight="bold">RED — 2 pieces</text>
+      <text x="119" y="152">Large tray back wall + case spine</text>
+      <text x="119" y="156" font-weight="bold">22.25 × 6.65 cm each</text>
+      <text x="119" y="164" fill="#1d4ed8" font-weight="bold">BLUE — 1 piece</text>
+      <text x="119" y="168">Small tray back wall</text>
+      <text x="119" y="172" font-weight="bold">21.85 × 5.85 cm</text>
+    </g>
+
+    <line x1="12" y1="182" x2="198" y2="182" stroke="#ccd4dc" stroke-width="0.3"/>
+    <text x="12" y="189" font-size="3.6" font-weight="bold">3. SHORT SIDE WALLS — stack 4</text>
+    <text x="12" y="193.5" font-size="2.7">Align top-left corners; wider pieces go underneath.</text>
+    <g fill="none" stroke-width="0.8">
+      <rect x="12" y="197" width="65.925" height="29.925" stroke="#dc2626"/>
+      <rect x="12" y="197" width="65.925" height="28.125" stroke="#1d4ed8"/>
+    </g>
+    <g font-size="2.8">
+      <text x="12" y="232">Same length; compare the bottom edges. Widths differ by 4 mm.</text>
+      <text x="88" y="203" fill="#dc2626" font-weight="bold">RED — 2 pieces</text>
+      <text x="88" y="207">Large tray short side walls</text>
+      <text x="88" y="211" font-weight="bold">14.65 × 6.65 cm each</text>
+      <text x="88" y="218" fill="#1d4ed8" font-weight="bold">BLUE — 2 pieces</text>
+      <text x="88" y="222">Small tray short side walls</text>
+      <text x="88" y="226" font-weight="bold">14.65 × 6.25 cm each</text>
+    </g>
+
+    <line x1="12" y1="237" x2="198" y2="237" stroke="#ccd4dc" stroke-width="0.3"/>
+    <text x="12" y="244" font-size="3.6" font-weight="bold">CHECK BEFORE ASSEMBLY</text>
+    <g font-size="2.8">
+      <text x="12" y="249">Total: 11 pieces. Rotate pieces as needed so the longer dimension runs left to right.</text>
+      <text x="12" y="254">The diagrams compare shapes; they do not show thickness. Actual cuts may be slightly</text>
+      <text x="12" y="258">smaller because of laser kerf. Mark each part in pencil after measuring.</text>
+      <text x="12" y="265" font-weight="bold">Important: the source worksheet has conflicting tray measurements.</text>
+      <text x="12" y="270">These dimensions identify the existing cut file; they do not guarantee the trays will fit.</text>
+      <text x="12" y="275">Tape the trays together and check nesting and book fit before gluing.</text>
+    </g>
+  </g>
+</svg>

@@ -290,12 +290,12 @@ const PROJECTS = [
 ];
 
 const LACROSSE_EXPERIENCE = [
-  "Lax.com",
-  "Lacrosse Unlimited",
-  "Greenwich Youth Lacrosse",
-  "Lax Factory",
-  "Carleton Men's Lacrosse",
-  "GCDS Varsity Lacrosse"
+  { name: "Lax.com", logo: "assets/Lacrosse/experience-logos/lax-com.png" },
+  { name: "Lacrosse Unlimited", logo: "assets/Lacrosse/experience-logos/lacrosse-unlimited.png" },
+  { name: "Greenwich Youth Lacrosse", logo: "assets/Lacrosse/experience-logos/greenwich-youth.png" },
+  { name: "Lax Factory", logo: "assets/Lacrosse/experience-logos/lax-factory.png" },
+  { name: "Carleton Men's Lacrosse", logo: "assets/Lacrosse/experience-logos/carleton.png" },
+  { name: "GCDS Varsity Lacrosse", logo: "assets/Lacrosse/experience-logos/gcds.png" }
 ];
 
 const gridEl = document.getElementById("projectGrid");
@@ -884,7 +884,12 @@ modal.addEventListener("scroll", scheduleFloatSnap, { passive: true });
 window.addEventListener("resize", scheduleFloatSnap);
 
 function renderLacrossePage() {
-  lacrosseExperience.innerHTML = LACROSSE_EXPERIENCE.map(place => `<li>${place}</li>`).join("");
+  lacrosseExperience.innerHTML = LACROSSE_EXPERIENCE.map(place => `
+    <li>
+      <img src="${place.logo}" alt="" width="180" height="120">
+      <span>${place.name}</span>
+    </li>
+  `).join("");
 }
 
 navTabs.forEach(tab => {

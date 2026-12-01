@@ -20,14 +20,14 @@ const CATEGORIES = {
     desc: "Self-directed CAD assemblies, FDM 3D print iterations, and rapid hardware experiments."
   },
   "lacrosse": {
-    step: "04 // Lacrosse Profile",
-    title: "Lacrosse, Coaching & Community",
-    desc: "My experience in lacrosse spans coaching, team environments, and the wider lacrosse community."
+    step: "04 // Lacrosse",
+    title: "Lacrosse",
+    desc: "Playing from middle school through the Carleton Ravens, and Grove Strings, custom lacrosse stick designs and stringing in Greenwich, Connecticut."
   },
   "about": {
     step: "05 // Designer Profile",
     title: "About & Contact",
-    desc: "Background, design methodology, and direct contact."
+    desc: "Industrial design study at Carleton University, experience, and contact."
   }
 };
 
@@ -318,8 +318,23 @@ const closeModalBtn = document.getElementById("closeModalBtn");
 const lacrosseExperience = document.getElementById("lacrosseExperience");
 let activeSchoolFilter = "projects";
 
+function scrollToPageTarget(pageKey) {
+  if (pageKey === "contact") {
+    const contact = document.getElementById("contact");
+    if (contact) requestAnimationFrame(() => contact.scrollIntoView({ block: "start" }));
+    return;
+  }
+  if (pageKey === "work") {
+    const work = document.getElementById("work");
+    if (work) requestAnimationFrame(() => work.scrollIntoView({ block: "start" }));
+    return;
+  }
+  window.scrollTo(0, 0);
+}
+
 function renderPage(pageKey) {
-  const activeKey = CATEGORIES[pageKey] ? pageKey : "home";
+  const requested = (pageKey === "contact" || pageKey === "work" || CATEGORIES[pageKey]) ? pageKey : "home";
+  const activeKey = requested === "contact" ? "about" : (requested === "work" ? "home" : requested);
   const meta = CATEGORIES[activeKey];
 
   navTabs.forEach(tab => {
@@ -335,6 +350,7 @@ function renderPage(pageKey) {
     aboutEl.classList.toggle("hidden", activeKey !== "about");
     lacrosseEl.classList.toggle("hidden", activeKey !== "lacrosse");
     if (activeKey === "lacrosse") renderLacrossePage();
+    scrollToPageTarget(requested);
     return;
   }
 
@@ -347,6 +363,7 @@ function renderPage(pageKey) {
   stepTagEl.textContent = meta.step;
   titleEl.textContent = meta.title;
   descEl.textContent = meta.desc;
+  scrollToPageTarget(requested);
 
   gridEl.innerHTML = "";
   const items = PROJECTS.filter(p => p.category === activeKey &&

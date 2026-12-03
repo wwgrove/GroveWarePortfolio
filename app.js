@@ -6,8 +6,8 @@ const CATEGORIES = {
   },
   "footwear": {
     step: "01 // Footwear Portfolio",
-    title: "Footwear CAD & Trend Spec",
-    desc: "From 0.25pt Illustrator vector linework and 3D volume inflation to 2026 CMF trend boards and composite Vizcom renders."
+    title: "Footwear CAD/Renders",
+    desc: "From 0.25pt Illustrator vector linework and 3D volume inflation to 2026 CMF trend boards and composite Vizcom renders. Logos are blurred for legal reasons because my employer has only permitted me to display this work without logos."
   },
   "industrial-design": {
     step: "02 // School Project Portfolio",
@@ -22,7 +22,7 @@ const CATEGORIES = {
   "lacrosse": {
     step: "04 // Lacrosse",
     title: "Lacrosse",
-    desc: "Playing from middle school through the Carleton Ravens, and Grove Strings, custom lacrosse stick designs and stringing in Greenwich, Connecticut."
+    desc: "Playing from middle school through the Carleton Ravens, and GroveStrings, custom lacrosse stick designs and stringing in Greenwich, Connecticut."
   },
   "about": {
     step: "05 // Designer Profile",
@@ -92,7 +92,7 @@ const FOOTWEAR_PROJECTS = FOOTWEAR_STYLES.map(([codename, imageCount]) => {
   const slug = codename.toLowerCase();
   const gallery = Array.from({ length: imageCount }, (_, index) =>
     `assets/Footwear/${codename}/${slug}-${String(index + 1).padStart(2, "0")}.webp`
-  );
+  ).filter((_, index) => codename !== "Harbor" || index < 6 || index >= 10);
   return {
     id: `footwear-${slug}`,
     category: "footwear",
@@ -106,8 +106,174 @@ const FOOTWEAR_PROJECTS = FOOTWEAR_STYLES.map(([codename, imageCount]) => {
   };
 });
 
+const FINAL_RENDER_PROJECTS = [
+  {
+    id: "footwear-vale",
+    title: "Style Vale",
+    gallery: [
+      "assets/Footwear/Vale/vale-01.jpg",
+      "assets/Footwear/Vale/vale-02.jpg"
+    ]
+  },
+  {
+    id: "footwear-wren",
+    title: "Style Wren",
+    gallery: [
+      "assets/Footwear/Wren/wren-01.jpg",
+      "assets/Footwear/Wren/wren-02.jpg"
+    ]
+  },
+  {
+    id: "footwear-yarrow",
+    title: "Style Yarrow",
+    gallery: [
+      "assets/Footwear/Yarrow/yarrow-01.jpg",
+      "assets/Footwear/Yarrow/yarrow-02.jpg"
+    ]
+  },
+  {
+    id: "footwear-zephyr",
+    title: "Style Zephyr",
+    gallery: [
+      "assets/Footwear/Zephyr/zephyr-01.jpg",
+      "assets/Footwear/Zephyr/zephyr-02.png",
+      "assets/Footwear/Zephyr/zephyr-03.jpg",
+      "assets/Footwear/Zephyr/zephyr-04.jpg"
+    ]
+  },
+  {
+    id: "footwear-aspen",
+    title: "Style Aspen",
+    gallery: [
+      "assets/Footwear/Aspen/aspen-01.jpg",
+      "assets/Footwear/Aspen/aspen-02.png",
+      "assets/Footwear/Aspen/aspen-03.jpg",
+      "assets/Footwear/Aspen/aspen-04.jpg"
+    ]
+  }
+].map(({ id, title, gallery }) => ({
+  id,
+  category: "footwear",
+  title,
+  subtitle: "Footwear style gallery",
+  specCode: "STYLE ARCHIVE",
+  summary: [],
+  boards: [],
+  thumb: gallery[0],
+  gallery
+}));
+
+const FOOTWEAR_LOGO_BLURS = {
+  "assets/Footwear/Aster/aster-01.webp": [[41, 38, 13, 26], [39, 14, 4, 7], [8, 32, 4.5, 6]],
+  "assets/Footwear/Aster/aster-02.webp": [[40, 33, 15, 34], [38, 3, 4, 8], [3.5, 26, 4.5, 8]],
+  "assets/Footwear/Aster/aster-03.webp": [[41, 38, 13, 26], [39, 14, 4, 7], [8, 32, 4.5, 6]],
+  "assets/Footwear/Aster/aster-04.webp": [[41, 38, 13, 26], [39, 14, 4, 7], [8, 32, 4.5, 6]],
+  "assets/Footwear/Aster/aster-05.webp": [[41.5, 38, 13.5, 26], [39, 13, 4, 8], [8, 32, 4.5, 6]],
+  "assets/Footwear/Aster/aster-06.webp": [[41, 38, 13.5, 26], [39, 14, 4, 7], [8, 32, 4.5, 6]],
+  "assets/Footwear/Beacon/beacon-01.webp": [[47, 41, 12, 14], [41, 18, 5, 6], [2, 29, 7, 14]],
+  "assets/Footwear/Beacon/beacon-02.webp": [[47, 41, 12, 14], [41, 18, 5, 6], [2, 29, 7, 14]],
+  "assets/Footwear/Beacon/beacon-03.webp": [[47, 41, 12, 14], [41, 18, 5, 6], [2, 29, 7, 14]],
+  "assets/Footwear/Beacon/beacon-04.webp": [[47, 41, 12, 14], [41, 18, 5, 6], [2, 29, 7, 14]],
+  "assets/Footwear/Cinder/cinder-01.webp": [[4, 32, 5, 12]],
+  "assets/Footwear/Cinder/cinder-02.webp": [[4, 32, 5, 12]],
+  "assets/Footwear/Cinder/cinder-03.webp": [[4, 32, 5, 12]],
+  "assets/Footwear/Dapple/dapple-01.webp": [[46, 35, 10, 11], [37, 16, 5, 7]],
+  "assets/Footwear/Dapple/dapple-02.webp": [[46, 35, 10, 11], [37, 16, 5, 7]],
+  "assets/Footwear/Dapple/dapple-03.webp": [[46, 35, 10, 11], [37, 16, 5, 7]],
+  "assets/Footwear/Dapple/dapple-04.webp": [[46, 35, 10, 11], [37, 16, 5, 7]],
+  "assets/Footwear/Ember/ember-01.webp": [[44.5, 47, 10, 9]],
+  "assets/Footwear/Ember/ember-02.webp": [[44.5, 47, 10, 9]],
+  "assets/Footwear/Ember/ember-03.webp": [[44.5, 47, 10, 9]],
+  "assets/Footwear/Ember/ember-04.webp": [[44.5, 47, 10, 9]],
+  "assets/Footwear/Fable/fable-01.webp": [[43, 74, 12, 6], [37, 15, 5, 7]],
+  "assets/Footwear/Fable/fable-02.webp": [[43, 74, 12, 6], [37, 15, 5, 7]],
+  "assets/Footwear/Fable/fable-03.webp": [[43, 74, 12, 6], [37, 15, 5, 7]],
+  "assets/Footwear/Fable/fable-04.webp": [[43, 74, 12, 6], [37, 15, 5, 7]],
+  "assets/Footwear/Fable/fable-05.webp": [[43, 74, 12, 6], [37, 15, 5, 7]],
+  "assets/Footwear/Fable/fable-06.webp": [[43, 74, 12, 6], [37, 15, 5, 7]],
+  "assets/Footwear/Fable/fable-07.webp": [[43, 74, 12, 6], [37, 14, 9, 10]],
+  "assets/Footwear/Grove/grove-01.webp": [[43, 70, 12, 6], [35, 20, 5, 7], [5, 35, 5, 15]],
+  "assets/Footwear/Grove/grove-02.webp": [[43, 70, 12, 6], [35, 20, 5, 7], [5, 35, 5, 15]],
+  "assets/Footwear/Grove/grove-03.webp": [[43, 70, 12, 6], [35, 20, 5, 7], [5, 35, 5, 15]],
+  "assets/Footwear/Grove/grove-04.webp": [[43, 70, 12, 6], [35, 20, 5, 7], [5, 35, 5, 15]],
+  "assets/Footwear/Grove/grove-05.webp": [[43, 70, 12, 6], [35, 20, 5, 7], [5, 35, 5, 15]],
+  "assets/Footwear/Harbor/harbor-01.webp": [[39, 20, 6, 11], [3, 36, 4, 7]],
+  "assets/Footwear/Harbor/harbor-02.webp": [[39, 20, 6, 11], [3, 36, 4, 7]],
+  "assets/Footwear/Harbor/harbor-03.webp": [[39, 20, 6, 11], [3, 36, 4, 7]],
+  "assets/Footwear/Harbor/harbor-04.webp": [[39, 20, 6, 11], [3, 36, 4, 7]],
+  "assets/Footwear/Harbor/harbor-05.webp": [[39, 20, 6, 11], [3, 36, 4, 7]],
+  "assets/Footwear/Harbor/harbor-06.webp": [[39, 20, 6, 11], [3, 36, 4, 7]],
+  "assets/Footwear/Harbor/harbor-11.webp": [],
+  "assets/Footwear/Harbor/harbor-12.webp": [],
+  "assets/Footwear/Indigo/indigo-01.webp": [[45, 45, 13, 22], [37, 8, 7, 10], [11, 40, 4, 11]],
+  "assets/Footwear/Indigo/indigo-02.webp": [[45, 45, 13, 22], [37, 8, 7, 10], [11, 40, 4, 11]],
+  "assets/Footwear/Indigo/indigo-03.webp": [[45, 45, 13, 22], [37, 8, 7, 10], [11, 40, 4, 11]],
+  "assets/Footwear/Indigo/indigo-04.webp": [[45, 45, 13, 22], [11, 40, 4, 11]],
+  "assets/Footwear/Juniper/juniper-01.webp": [[47, 38, 11, 13], [43, 17, 5, 5], [11, 31, 5, 9]],
+  "assets/Footwear/Juniper/juniper-02.webp": [[47, 40, 11, 12], [43, 15, 4, 8], [11, 33, 5, 7]],
+  "assets/Footwear/Kestrel/kestrel-01.webp": [[50, 29, 11, 13]],
+  "assets/Footwear/Kestrel/kestrel-02.webp": [[50, 29, 11, 13]],
+  "assets/Footwear/Kestrel/kestrel-03.webp": [[50, 29, 11, 13]],
+  "assets/Footwear/Kestrel/kestrel-04.webp": [[50, 29, 11, 13]],
+  "assets/Footwear/Kestrel/kestrel-05.webp": [[50, 29, 11, 13]],
+  "assets/Footwear/Lantern/lantern-01.webp": [[39, 18, 4, 5]],
+  "assets/Footwear/Lantern/lantern-02.webp": [[39, 18, 4, 5]],
+  "assets/Footwear/Lantern/lantern-03.webp": [],
+  "assets/Footwear/Lantern/lantern-04.webp": [],
+  "assets/Footwear/Lantern/lantern-05.webp": [[39, 19, 3, 5]],
+  "assets/Footwear/Lantern/lantern-06.webp": [],
+  "assets/Footwear/Lantern/lantern-07.webp": [[33, 41, 5, 6, 40]],
+  "assets/Footwear/Lantern/lantern-08.webp": [[33, 41, 5, 6, 40]],
+  "assets/Footwear/Morrow/morrow-01.webp": [[7, 30, 4, 8], [50, 48, 8, 6]],
+  "assets/Footwear/Orbit/orbit-01.webp": [[7, 19, 4, 11]],
+  "assets/Footwear/Orbit/orbit-02.webp": [[8, 17, 4, 12]],
+  "assets/Footwear/Orbit/orbit-03.webp": [[4, 33, 5, 10]],
+  "assets/Footwear/Pebble/pebble-01.webp": [[53, 21, 8, 12]],
+  "assets/Footwear/Pebble/pebble-02.webp": [[53, 19, 9, 10]],
+  "assets/Footwear/Pebble/pebble-03.webp": [[53, 22, 8, 10]],
+  "assets/Footwear/Pebble/pebble-04.webp": [[40, 34, 10, 10], [43, 19, 4, 7]],
+  "assets/Footwear/Quartz/quartz-01.webp": [[40, 40, 11, 10]],
+  "assets/Footwear/Raven/raven-01.webp": [[40, 42, 15, 27], [36, 15, 6, 9], [8, 30, 6, 9]],
+  "assets/Footwear/Solstice/solstice-01.webp": [[44, 44, 9, 15], [39, 20, 5, 7], [7, 36, 4, 8]],
+  "assets/Footwear/Thistle/thistle-01.webp": [[47, 41, 12, 14], [41, 18, 5, 6], [2, 29, 7, 14]],
+  "assets/Footwear/Nimbus/nimbus-01.webp": [[51, 43, 4.8, 7]],
+  "assets/Footwear/Vale/vale-01.jpg": [[44.15, 43.5, 4.7, 21, 30], [8, 32, 4, 8], [38, 20, 4, 7]],
+  "assets/Footwear/Vale/vale-02.jpg": [[44.15, 43.5, 4.7, 21, 30], [8, 32, 4, 8], [38, 20, 4, 7]],
+  "assets/Footwear/Wren/wren-01.jpg": [[44.15, 43.5, 4.7, 21, 30], [8, 32, 4, 8], [38, 19, 4.5, 8]],
+  "assets/Footwear/Wren/wren-02.jpg": [[44.15, 43.5, 4.7, 21, 30], [8, 32, 4, 8], [39, 19, 4, 8]],
+  "assets/Footwear/Yarrow/yarrow-01.jpg": [[45.9, 40.5, 4.7, 23, 30], [5.5, 25, 4.5, 9]],
+  "assets/Footwear/Yarrow/yarrow-02.jpg": [[45.9, 40.5, 4.7, 23, 30], [5.5, 25, 4.5, 9]],
+  "assets/Footwear/Zephyr/zephyr-01.jpg": [[44.75, 37.75, 9.5, 4.5, 18], [10, 28, 3.5, 9], [40, 16, 4.5, 8]],
+  "assets/Footwear/Zephyr/zephyr-02.png": [[44.25, 36.75, 9.5, 4.5, 18], [9, 27, 4, 9], [39, 16, 5, 9]],
+  "assets/Footwear/Zephyr/zephyr-03.jpg": [[44.25, 36.75, 9.5, 4.5, 18], [9, 27, 4, 9], [39, 16, 5, 9]],
+  "assets/Footwear/Zephyr/zephyr-04.jpg": [[44.75, 36.75, 9.5, 4.5, 18], [9, 27, 4, 9], [39, 16, 5, 9]],
+  "assets/Footwear/Aspen/aspen-01.jpg": [[42.5, 39.5, 10, 4, 19]],
+  "assets/Footwear/Aspen/aspen-02.png": [[42.5, 39.5, 10, 4, 19]],
+  "assets/Footwear/Aspen/aspen-03.jpg": [[42.5, 39.5, 10, 4, 19]],
+  "assets/Footwear/Aspen/aspen-04.jpg": [[42.5, 39.5, 10, 4, 19]]
+};
+
+function renderFootwearLogoBlurs(imageSrc) {
+  const regions = FOOTWEAR_LOGO_BLURS[imageSrc] || [];
+  return regions.map(([left, top, width, height, angle = 0]) =>
+    `<span class="shoe-logo-blur" aria-hidden="true" style="--blur-left:${left}%;--blur-top:${top}%;--blur-width:${width}%;--blur-height:${height}%;--blur-angle:${angle}deg"></span>`
+  ).join("");
+}
+
+function sizeFootwearImage(frame) {
+  const image = frame.querySelector("img");
+  const setRatio = () => {
+    if (image.naturalWidth && image.naturalHeight) {
+      frame.style.setProperty("--image-ratio", image.naturalWidth / image.naturalHeight);
+    }
+  };
+  image.addEventListener("load", setRatio, { once: true });
+  if (image.complete) setRatio();
+}
+
 const PROJECTS = [
   ...FOOTWEAR_PROJECTS,
+  ...FINAL_RENDER_PROJECTS,
   {
     id: "rrcrc-connection",
     category: "industrial-design",
@@ -373,6 +539,7 @@ function renderPage(pageKey) {
   items.forEach(project => {
     const card = document.createElement(project.inProgress ? "article" : "a");
     card.className = "artboard-card";
+    card.dataset.category = project.category;
     if (project.inProgress) {
       card.tabIndex = 0;
     } else {
@@ -386,7 +553,9 @@ function renderPage(pageKey) {
       <div class="artboard-stage">
         <span class="corner-tag top-left">Will Wingrove</span>
         ${project.thumb
-          ? `<img src="${project.thumb}" alt="${project.title}" class="artboard-img" loading="lazy" decoding="async">`
+          ? project.category === "footwear"
+            ? `<div class="footwear-card-frame"><img src="${project.thumb}" alt="${project.title}" loading="lazy" decoding="async">${renderFootwearLogoBlurs(project.thumb)}</div>`
+            : `<img src="${project.thumb}" alt="${project.title}" class="artboard-img" loading="lazy" decoding="async">`
           : `<div class="project-placeholder" aria-hidden="true">${project.title}</div>`}
         <span class="corner-tag bottom-right">${project.specCode}</span>
       </div>
@@ -398,6 +567,9 @@ function renderPage(pageKey) {
         <span class="card-arrow">→</span>
       </div>
     `;
+
+    const footwearFrame = card.querySelector(".footwear-card-frame");
+    if (footwearFrame) sizeFootwearImage(footwearFrame);
 
     if (project.inProgress) {
       card.classList.add("in-progress");
@@ -508,7 +680,10 @@ function openProject(project) {
     <div class="footwear-gallery" aria-label="${project.title} images">
       ${project.gallery.map((imageSrc, index) => `
         <figure class="footwear-gallery-item">
-          <img src="${imageSrc}" alt="${project.title}, image ${index + 1}" loading="lazy" decoding="async">
+          <div class="footwear-image-frame">
+            <img src="${imageSrc}" alt="${project.title}, image ${index + 1}" loading="lazy" decoding="async">
+            ${project.category === "footwear" ? renderFootwearLogoBlurs(imageSrc) : ""}
+          </div>
           <figcaption>${project.title} / ${String(index + 1).padStart(2, "0")}</figcaption>
         </figure>
       `).join("")}
@@ -523,6 +698,7 @@ function openProject(project) {
     (project.videoAfterBoards ? "" : heroVideoHtml) +
     modelHtml + demoHtml + featuresHtml + docsHtml + boardsHtml +
     (project.videoAfterBoards ? heroVideoHtml : "");
+  modalBoards.querySelectorAll(".footwear-image-frame").forEach(sizeFootwearImage);
   if (project.animatedModel) modalBoards.querySelector(".worm-hero-model").after(modalIntro);
 
   (project.books || []).forEach((book, i) => createFlipbook(modalBoards.querySelector(`[data-book="${i}"]`), book, project.title));

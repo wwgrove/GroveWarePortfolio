@@ -214,6 +214,25 @@ body {
   transition: transform 0.55s var(--spring-ease);
 }
 
+.footwear-card-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(62.5% * var(--image-ratio, 1.6)));
+  transform: translate(-50%, -50%);
+  transition: transform 0.55s var(--spring-ease);
+}
+
+.footwear-card-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.artboard-card:hover .footwear-card-frame {
+  transform: translate(-50%, -50%) scale(1.03);
+}
+
 .project-placeholder {
   display: grid;
   width: 100%;
@@ -268,12 +287,26 @@ body {
 
 .corner-tag {
   position: absolute;
+  z-index: 2;
   font-size: 0.7rem;
   font-weight: 700;
   color: var(--ink-black);
   background: rgba(255, 255, 255, 0.88);
   padding: 0.2rem 0.5rem;
   border-radius: 3px;
+  pointer-events: none;
+}
+
+.shoe-logo-blur {
+  position: absolute;
+  left: var(--blur-left);
+  top: var(--blur-top);
+  width: var(--blur-width);
+  height: var(--blur-height);
+  transform: rotate(var(--blur-angle));
+  z-index: 1;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   pointer-events: none;
 }
 
@@ -358,6 +391,14 @@ body {
 .lacrosse-intro p {
   color: var(--ink-charcoal);
   margin-top: 0.75rem;
+}
+
+.lacrosse-headshot {
+  display: block;
+  width: min(100%, 220px);
+  height: auto;
+  margin-top: 1.25rem;
+  border-radius: 6px;
 }
 
 .experience-list {
@@ -608,11 +649,18 @@ body {
   padding: 0.75rem;
 }
 
+.footwear-image-frame {
+  position: relative;
+  width: min(100%, calc(80vh * var(--image-ratio, 1.6)));
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
 .footwear-gallery-item img {
   display: block;
   width: 100%;
-  max-height: 80vh;
-  object-fit: contain;
+  height: auto;
   background: var(--panel-gray);
   border-radius: 4px;
 }

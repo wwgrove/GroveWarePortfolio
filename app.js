@@ -453,6 +453,7 @@ const PROJECTS = [
         inProgress: true
       })
     }))
+    .filter(project => project.title !== "Carleton Lacrosse Helmet Decals")
 ];
 
 const LACROSSE_EXPERIENCE = [

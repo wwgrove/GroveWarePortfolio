@@ -396,20 +396,33 @@ body {
 .lacrosse-intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 2rem;
+  column-gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
+}
+
+.lacrosse-intro-text {
+  grid-column: 1;
 }
 
 .lacrosse-headshot {
   display: block;
+  grid-column: 2;
+  grid-row: 2;
   width: min(100%, 220px);
   height: auto;
+  margin-top: 0.75rem;
   border-radius: 6px;
 }
 
 @media (max-width: 600px) {
   .lacrosse-intro {
     grid-template-columns: 1fr;
+  }
+
+  .lacrosse-headshot {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 2rem;
   }
 }
 

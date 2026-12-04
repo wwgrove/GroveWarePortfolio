@@ -393,12 +393,24 @@ body {
   margin-top: 0.75rem;
 }
 
+.lacrosse-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 2rem;
+  align-items: start;
+}
+
 .lacrosse-headshot {
   display: block;
   width: min(100%, 220px);
   height: auto;
-  margin-top: 1.25rem;
   border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  .lacrosse-intro {
+    grid-template-columns: 1fr;
+  }
 }
 
 .experience-list {

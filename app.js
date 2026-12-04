@@ -10,7 +10,7 @@ const CATEGORIES = {
     desc: "A selection of work from my time at Marc Fisher Footwear, from 0.25pt Illustrator vector linework and 3D volume inflation to 2026 CMF trend boards and composite Vizcom renders. I primarily created renders for GUESS and Tommy Hilfiger. Logos are blurred for legal reasons because my employer has only permitted me to display this work without logos."
   },
   "industrial-design": {
-    step: "02 // School Project Portfolio",
+    step: "02 // Studio Portfolio",
     title: "Industrial Design Studio",
     desc: "Human-centered hardware, ecological habitat systems, user journey research, and physical studio prototypes developed at Carleton University."
   },

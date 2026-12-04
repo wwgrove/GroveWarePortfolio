@@ -3,7 +3,6 @@ window.HABITAT_BASKETS_SECTIONS =
     {
         "number":  "01",
         "title":  "01 Hero",
-        "summary":  "The opening section of the portfolio page, with the project title, tagline and a photo of the finished prototype.",
         "items":  [
                       {
                           "key":  "text-01-title",
@@ -31,7 +30,7 @@ window.HABITAT_BASKETS_SECTIONS =
         "images":  [
                        {
                            "name":  "img-01-hero-prototype",
-                           "caption":  "Finished prototype of the tiered habitat basket, laser-cut plywood rings and panels laced with natural rope and tasselled ends, shown against a white wall.",
+                           "caption":  "A prototype in one chosen shape and size, made from laser-cut plywood rings and panels laced with natural rope and tasselled ends.",
                            "asset":  "assets/School/Habitat-Baskets/img-01-hero-prototype.jpg",
                            "width":  1800,
                            "height":  1350
@@ -41,7 +40,6 @@ window.HABITAT_BASKETS_SECTIONS =
     {
         "number":  "02",
         "title":  "02 Overview",
-        "summary":  "Following the hero, this section gives an overview of what the basket is made of, who builds and places it, where it goes and what it costs.",
         "items":  [
                       {
                           "key":  "text-02-technology",
@@ -131,7 +129,6 @@ window.HABITAT_BASKETS_SECTIONS =
     {
         "number":  "03",
         "title":  "03 Problem + Opportunity",
-        "summary":  "Following the overview, this section explains the loss of underwater structure that fish depend on, the opportunity for a natural habitat kit and the limits of current products.",
         "items":  [
                       {
                           "key":  "text-03-problem-heading",
@@ -203,7 +200,6 @@ window.HABITAT_BASKETS_SECTIONS =
     {
         "number":  "04",
         "title":  "04 Research",
-        "summary":  "Following the problem, this section summarizes Research Plan v2.0, which sets out who is involved, what is studied, where and how, and the project timeline.",
         "items":  [
                       {
                           "key":  "text-04-subheading",
@@ -322,7 +318,6 @@ window.HABITAT_BASKETS_SECTIONS =
     {
         "number":  "05",
         "title":  "05 Design Drivers (CPD)",
-        "summary":  "Following the research, this section sets the design drivers and hard boundaries from the Critical Project Drivers (CPD) document that guide the design.",
         "items":  [
                       {
                           "key":  "text-05-description",
@@ -372,7 +367,6 @@ window.HABITAT_BASKETS_SECTIONS =
     {
         "number":  "06",
         "title":  "06 Process",
-        "summary":  "Following the design drivers, this section traces the design process in four stages, from lacrosse stringing inspiration to the jute and wood ring build.",
         "items":  [
                       {
                           "key":  "text-06-stage1-heading",
@@ -515,7 +509,6 @@ window.HABITAT_BASKETS_SECTIONS =
     {
         "number":  "07",
         "title":  "07 Prototype + Build",
-        "summary":  "Following the process, this section records what was learned while building the prototype and the path volunteers follow to build and place it.",
         "items":  [
                       {
                           "key":  "text-07-insights-heading",
@@ -598,7 +591,6 @@ window.HABITAT_BASKETS_SECTIONS =
     {
         "number":  "08",
         "title":  "08 Detailed Preliminary Design",
-        "summary":  "Following the prototype build, this section presents the detailed preliminary design, with placement options for the physical habitat and the Structure Maker website.",
         "items":  [
                       {
                           "key":  "text-08-physical-heading",
@@ -789,7 +781,6 @@ window.HABITAT_BASKETS_SECTIONS =
     {
         "number":  "09",
         "title":  "09 Next Steps + Testing",
-        "summary":  "Following the detailed preliminary design, this section looks ahead to community build paths, presets for non-experts, open questions and the testing plan.",
         "items":  [
                       {
                           "key":  "text-09-buildpaths-heading",
@@ -892,7 +883,6 @@ window.HABITAT_BASKETS_SECTIONS =
     {
         "number":  "10",
         "title":  "10 Links + Credits",
-        "summary":  "The closing section lists links to the Structure Maker website and source documents, followed by credits.",
         "items":  [
                       {
                           "key":  "text-10-links-heading",
@@ -905,11 +895,7 @@ window.HABITAT_BASKETS_SECTIONS =
                           "key":  "text-10-links",
                           "role":  "bullets",
                           "text":  [
-                                       "Structure Maker / Habitat Maker Prototype website: \u003ca href=\"https://wwgrove.github.io/Habitat-Maker-Prototype/\"\u003ehttps://wwgrove.github.io/Habitat-Maker-Prototype/\u003c/a\u003e",
-                                       "Research Plan v2.0 (Google Doc): \u003ca href=\"https://docs.google.com/document/d/1YvD5ke0cwba0RpqOmXXmS4SWOeqEn13ZTHLXH8Vqbek/edit\"\u003edocs.google.com, 4310_Wingrove_PH3_Research Plan v2.0\u003c/a\u003e",
-                                       "CPD v1.0 (Google Doc): \u003ca href=\"https://docs.google.com/document/d/1xKAN4ObhP6O2GK593oHw2lXA4onFocDeiU-nQIf3Eqk/edit\"\u003edocs.google.com, CPD v1.0 - Will Wingrove - Habitat Baskets\u003c/a\u003e",
-                                       "MEGA CAPSTONE FOLDER (Google Drive): \u003ca href=\"https://drive.google.com/drive/folders/1StIQGnEhwI1Wfkrhk6-Kk0whXEZ4JrLX\"\u003edrive.google.com, MEGA CAPSTONE FOLDER\u003c/a\u003e",
-                                       "Mega Doc For Capstone (Miro, source board): \u003ca href=\"https://miro.com/app/board/uXjVHmbCFxk=/\"\u003emiro.com, Mega Doc For Capstone\u003c/a\u003e"
+                                       "Structure Maker / Habitat Maker Prototype website: \u003ca href=\"https://wwgrove.github.io/Habitat-Maker-Prototype/\"\u003ehttps://wwgrove.github.io/Habitat-Maker-Prototype/\u003c/a\u003e"
                                    ]
                       },
                       {

@@ -68,6 +68,7 @@ const CARLETON_LACROSSE_SITE = {
 };
 
 const CARLETON_LACROSSE_GALLERY_IMAGE = "assets/Personal/carletonlacrosse.ca/HERO.webp";
+const SHOW_SCHOOL_CONCEPTS = false;
 
 const FOOTWEAR_STYLES = [
   ["Aster", 6],
@@ -345,7 +346,7 @@ const PROJECTS = [
     subtitle: "Ambient table lamp",
     specCode: "SCHOOL PROJECT",
     thumb: "assets/School/Torus/RenderHero.webp",
-    summary: "Project details and presentation materials will be added here.",
+    summary: [],
     model: {
       src: "assets/School/Torus/torus.glb",
       poster: "assets/School/Torus/RenderHero.webp",
@@ -412,7 +413,7 @@ const PROJECTS = [
     title: "Concepts (various concepts)",
     subtitle: "School project",
     specCode: "SCHOOL PROJECT",
-    summary: "Project details and presentation materials will be added here.",
+    summary: [],
     isConcept: true,
     boards: []
   },
@@ -436,7 +437,7 @@ const PROJECTS = [
       title,
       subtitle: "Personal project",
       specCode: "PERSONAL PROJECT",
-      summary: "Project details and presentation materials will be added here.",
+      summary: [],
       boards: [],
       ...(title === "carletonlacrosse.ca" && {
         ...CARLETON_LACROSSE_SITE,
@@ -518,7 +519,7 @@ function renderPage(pageKey) {
 
   aboutEl.classList.add("hidden");
   lacrosseEl.classList.add("hidden");
-  schoolProjectTabs.classList.toggle("hidden", activeKey !== "industrial-design");
+  schoolProjectTabs.classList.toggle("hidden", activeKey !== "industrial-design" || !SHOW_SCHOOL_CONCEPTS);
   bannerEl.classList.remove("hidden");
   gridEl.classList.remove("hidden");
 
@@ -771,10 +772,6 @@ function createCaseStudySection(section, project) {
     sectionHeading.className = "case-study-hero-section-label";
     sectionHeading.textContent = section.title;
     copy.append(sectionHeading);
-    const summary = document.createElement("p");
-    summary.className = "case-study-summary";
-    summary.textContent = section.summary;
-    copy.append(summary);
     section.items
       .filter(item => item !== titleItem)
       .forEach(item => appendCaseStudyItem(copy, item));
@@ -791,10 +788,6 @@ function createCaseStudySection(section, project) {
   const header = document.createElement("header");
   header.className = "case-study-section-header";
   header.append(heading);
-  const summary = document.createElement("p");
-  summary.className = "case-study-summary";
-  summary.textContent = section.summary;
-  header.append(summary);
   sectionElement.append(header);
 
   if (section.number === "06") {

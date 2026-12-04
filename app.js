@@ -281,10 +281,6 @@ const PROJECTS = [
       "Field research at the Rideau-Rockcliffe Community Resource Centre (CRCRR) revealed that key facilities like the Multi-Use Theatre Hub (MUTH) were significantly underutilized due to low visibility, fragmented web navigation, and a high-friction booking process. Rather than building an isolated site for a single room, the project pivoted to a scalable, low-budget digital extension for the entire community center that lowers the barrier to entry and maximizes local engagement.",
       "CRCRR Connection serves as a centralized digital hub where residents can seamlessly discover spaces, join local groups, and register for community events. Featuring a persistent navigation menu and a unified directory, the platform replaces cumbersome, multi-channel registration steps with a single, intuitive interface tailored for an inclusive demographic—from older adults and newcomers to Canada to digital natives."
     ],
-    video: {
-      src: "https://player.vimeo.com/video/1237430161?badge=0&autopause=0&player_id=0&app_id=58479",
-      title: "RRCRC Connection video"
-    },
     demo: {
       src: "https://xd.adobe.com/embed/d482f135-2f08-41e9-8c1a-e0bf56cad81f-81d1/?fullscreen&hints=off",
       title: "RRCRC Connection Adobe XD live demo"
@@ -453,12 +449,12 @@ const PROJECTS = [
 ];
 
 const LACROSSE_EXPERIENCE = [
-  { name: "Lax.com", logo: "assets/Lacrosse/experience-logos/lax-com.png" },
-  { name: "Lacrosse Unlimited", logo: "assets/Lacrosse/experience-logos/lacrosse-unlimited.png" },
-  { name: "Greenwich Youth Lacrosse", logo: "assets/Lacrosse/experience-logos/greenwich-youth.png" },
-  { name: "Lax Factory", logo: "assets/Lacrosse/experience-logos/lax-factory.png" },
-  { name: "Carleton Men's Lacrosse", logo: "assets/Lacrosse/experience-logos/carleton.png" },
-  { name: "GCDS Varsity Lacrosse", logo: "assets/Lacrosse/experience-logos/gcds.png" }
+  { name: "Lax.com", role: "Part-time stringer", logo: "assets/Lacrosse/experience-logos/lax-com.png", url: "https://www.lax.com/" },
+  { name: "Lacrosse Unlimited", role: "Retail and stringer", logo: "assets/Lacrosse/experience-logos/lacrosse-unlimited.png", url: "https://www.lacrosseunlimited.com/" },
+  { name: "Greenwich Youth Lacrosse", role: "Coach", logo: "assets/Lacrosse/experience-logos/greenwich-youth.png", url: "https://www.greenwichyouthlacrosse.org/" },
+  { name: "Lax Factory", role: "Coach", logo: "assets/Lacrosse/experience-logos/lax-factory.png", url: "https://www.thelaxfactory.com/" },
+  { name: "Carleton Men's Lacrosse", role: "Equipment Manager", logo: "assets/Lacrosse/experience-logos/carleton.png?v=2", url: "https://www.carletonlacrosse.ca/" },
+  { name: "GCDS Boys Varsity Lacrosse", role: "Equipment Manager", logo: "assets/Lacrosse/experience-logos/gcds.png", url: "https://www.gcds.net/athletics/athletics-at-gcds" }
 ];
 
 const gridEl = document.getElementById("projectGrid");
@@ -1123,13 +1119,13 @@ function openProject(project) {
       <div class="footwear-comparison-stage">
         <div class="footwear-comparison-layer footwear-comparison-realistic">
           <div class="footwear-comparison-realistic-frame">
-            <img src="${project.comparison.realistic}?v=2" alt="">
+            <img src="${project.comparison.realistic}?v=2" alt="" draggable="false">
           </div>
           <span class="footwear-comparison-label footwear-comparison-label--right" aria-hidden="true">RENDER</span>
         </div>
         <div class="footwear-comparison-layer footwear-comparison-artwork"${project.comparison.artworkBackground ? ` style="background:${project.comparison.artworkBackground}"` : ""}>
           <div class="footwear-comparison-artwork-frame" style="--artwork-left:${project.comparison.placement[0]}%;--artwork-top:${project.comparison.placement[1]}%;--artwork-width:${project.comparison.placement[2]}%">
-            <img src="${project.comparison.artwork}?v=2" alt="">
+            <img src="${project.comparison.artwork}?v=2" alt="" draggable="false">
           </div>
           <span class="footwear-comparison-label footwear-comparison-label--left" aria-hidden="true">COLOR BLOCK</span>
         </div>
@@ -1175,6 +1171,7 @@ function openProject(project) {
   (project.books || []).forEach((book, i) => createFlipbook(modalBoards.querySelector(`[data-book="${i}"]`), book, project.title));
 
   modal.showModal();
+  document.body.classList.add("project-open");
   document.body.style.overflow = "hidden";
   modal.scrollTop = 0;
   if (hasCaseStudy && window.location.hash) {
@@ -1380,6 +1377,7 @@ function closeProject() {
   if (modal.open) modal.close();
   modalBoards.before(modalIntro);
   modalBoards.innerHTML = "";
+  document.body.classList.remove("project-open");
   document.body.style.overflow = "";
 
   const url = new URL(window.location.href);
@@ -1556,8 +1554,11 @@ window.addEventListener("resize", scheduleFloatSnap);
 function renderLacrossePage() {
   lacrosseExperience.innerHTML = LACROSSE_EXPERIENCE.map(place => `
     <li>
-      <img src="${place.logo}" alt="" width="180" height="120">
-      <span>${place.name}</span>
+      <a href="${place.url}" target="_blank" rel="noopener noreferrer" aria-label="${place.name}: ${place.role} (opens in a new tab)">
+        <img src="${place.logo}" alt="" width="180" height="120">
+        <span>${place.name}</span>
+        <span class="experience-role" aria-hidden="true">${place.role}</span>
+      </a>
     </li>
   `).join("");
 }
@@ -1601,6 +1602,12 @@ window.addEventListener("hashchange", () => {
 
 closeModalBtn.addEventListener("click", closeProject);
 modal.addEventListener("close", closeProject);
+modal.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeProject();
+  }
+});
 modal.addEventListener("click", e => {
   if (e.target === modal) closeProject();
 });

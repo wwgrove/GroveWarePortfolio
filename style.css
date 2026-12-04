@@ -292,19 +292,6 @@ body {
   pointer-events: none;
 }
 
-.shoe-logo-blur {
-  position: absolute;
-  left: var(--blur-left);
-  top: var(--blur-top);
-  width: var(--blur-width);
-  height: var(--blur-height);
-  transform: rotate(var(--blur-angle));
-  z-index: 1;
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  pointer-events: none;
-}
-
 .corner-tag.top-left {
   top: 0.65rem;
   left: 0.65rem;
@@ -844,10 +831,6 @@ body {
   line-height: 1.5 !important;
 }
 
-.case-study-project-name {
-  font-size: clamp(1.35rem, 2.3vw, 1.9rem);
-}
-
 .case-study-credits {
   display: grid;
   gap: 0.15rem;
@@ -967,7 +950,7 @@ body {
 
 .case-study-website-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: clamp(1.25rem, 3vw, 2.25rem);
 }
@@ -978,16 +961,6 @@ body {
 
 .case-study-demo {
   min-width: 0;
-}
-
-.case-study-demo .project-demo {
-  height: auto;
-  min-height: 0;
-}
-
-.case-study-demo .project-demo-viewport {
-  flex: none;
-  aspect-ratio: 4 / 3;
 }
 
 .case-study-demo-fallback {
@@ -1137,11 +1110,12 @@ body {
   position: absolute;
 }
 
+.footwear-comparison-realistic { z-index: 0; }
 .footwear-comparison-realistic-frame { inset: 0; }
 .footwear-comparison-artwork-frame { left: var(--artwork-left); top: var(--artwork-top); width: var(--artwork-width); }
 .footwear-comparison-layer img { width: 100%; height: auto; border-radius: 0; background: transparent; }
-.footwear-comparison-artwork { clip-path: var(--comparison-left-clip, inset(0 calc(100% - var(--split)) 0 0)); }
-.footwear-comparison-stage--artwork-base .footwear-comparison-artwork { clip-path: none; }
+.footwear-comparison-artwork { z-index: 1; clip-path: var(--comparison-left-clip, inset(0 calc(100% - var(--split)) 0 0)); }
+.footwear-comparison-stage--artwork-base .footwear-comparison-artwork { z-index: 0; clip-path: none; }
 .footwear-comparison-stage--artwork-base .footwear-comparison-realistic {
   z-index: 1;
   clip-path: var(--comparison-right-clip, inset(0 0 0 var(--split)));

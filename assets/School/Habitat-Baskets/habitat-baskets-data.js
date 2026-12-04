@@ -9,7 +9,7 @@ window.HABITAT_BASKETS_SECTIONS =
                           "key":  "text-01-title",
                           "role":  "title",
                           "text":  [
-                                       "Community Driven Fish Habitation"
+                                       "Community-driven fish habitation solutions for the Rideau watershed."
                                    ]
                       },
                       {
@@ -20,19 +20,11 @@ window.HABITAT_BASKETS_SECTIONS =
                                    ]
                       },
                       {
-                          "key":  "text-01-project-name",
-                          "role":  "heading",
-                          "text":  [
-                                       "Tiered Habitat Baskets"
-                                   ]
-                      },
-                      {
                           "key":  "text-01-credits",
                           "role":  "credits",
                           "text":  [
                                        "Will Wingrove",
-                                       "IDES 4310B, advisor Rob Watters",
-                                       "Walk + Talk, Thursday Dec 3"
+                                       "IDES 4310B, advisor Rob Watters"
                                    ]
                       }
                   ],
@@ -605,14 +597,14 @@ window.HABITAT_BASKETS_SECTIONS =
     },
     {
         "number":  "08",
-        "title":  "08 Final Design",
-        "summary":  "Following the prototype build, this section presents the preliminary final design, with placement options for the physical habitat and the Structure Maker website.",
+        "title":  "08 Detailed Preliminary Design",
+        "summary":  "Following the prototype build, this section presents the detailed preliminary design, with placement options for the physical habitat and the Structure Maker website.",
         "items":  [
                       {
                           "key":  "text-08-physical-heading",
                           "role":  "heading",
                           "text":  [
-                                       "Detailed Preliminary Design - Physical Habitat"
+                                       "Physical Habitat"
                                    ]
                       },
                       {
@@ -647,7 +639,7 @@ window.HABITAT_BASKETS_SECTIONS =
                           "key":  "text-08-website-heading",
                           "role":  "heading",
                           "text":  [
-                                       "Detailed Preliminary Design - Structure Maker Website"
+                                       "Structure Maker Website"
                                    ]
                       },
                       {
@@ -797,7 +789,7 @@ window.HABITAT_BASKETS_SECTIONS =
     {
         "number":  "09",
         "title":  "09 Next Steps + Testing",
-        "summary":  "Following the final design, this section looks ahead to community build paths, presets for non-experts, open questions and the testing plan.",
+        "summary":  "Following the detailed preliminary design, this section looks ahead to community build paths, presets for non-experts, open questions and the testing plan.",
         "items":  [
                       {
                           "key":  "text-09-buildpaths-heading",
@@ -934,7 +926,6 @@ window.HABITAT_BASKETS_SECTIONS =
                                        "Design and prototype: Will Wingrove, IDES 4310B Capstone, Carleton University Industrial Design",
                                        "Advisor: Rob Watters",
                                        "Partner organization: Rideau Valley Conservation Authority (RVCA)",
-                                       "Walk + Talk, Thursday Dec 3",
                                        "Scenario renders are labelled Scenario Rendered in Gemini on the slides."
                                    ]
                       }

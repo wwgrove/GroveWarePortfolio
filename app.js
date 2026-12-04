@@ -97,33 +97,28 @@ const FOOTWEAR_COMPARISONS = {
   Aster: {
     realistic: "assets/Footwear/Aster/aster-01.webp",
     artwork: "assets/Footwear/Aster/aster-02.webp",
-    placement: [5.3, 13.44, 89.3],
-    blurRegions: [[40.8, 37.4, 14, 26.8], [38.8, 13.8, 4.5, 8], [7.8, 31.8, 5, 7]]
+    placement: [5.3, 13.44, 89.3]
   },
   Juniper: {
     realistic: "assets/Footwear/Juniper/juniper-01.webp",
     artwork: "assets/Footwear/Juniper/juniper-vector.png",
     artworkBackground: "#fff",
-    placement: [-0.06, 6.02, 102.2],
-    blurRegions: [[45.8, 35, 13.6, 19], [42.7, 16.7, 5.6, 5.6], [9.8, 30.7, 6.8, 10.7]]
+    placement: [-0.06, 6.02, 102.2]
   },
   Yarrow: {
     realistic: "assets/Footwear/Yarrow/yarrow-01.jpg",
     artwork: "assets/Footwear/Yarrow/yarrow-vector.png",
-    placement: [1.8, 16.7, 96.4],
-    blurRegions: [[41.6, 39.2, 14, 26.2], [5.2, 24.7, 6.6, 15]]
+    placement: [1.8, 16.7, 96.4]
   },
   Zephyr: {
     realistic: "assets/Footwear/Zephyr/zephyr-02.png",
     artwork: "assets/Footwear/Zephyr/zephyr-vector.png",
-    placement: [4.2, 15.4, 91.6],
-    blurRegions: [[43.7, 33, 12.1, 11.7], [8.4, 25.4, 7.2, 13], [36.8, 15.7, 9, 13.1]]
+    placement: [4.2, 15.4, 91.6]
   },
   Aspen: {
     realistic: "assets/Footwear/Aspen/aspen-02.png",
     artwork: "assets/Footwear/Aspen/aspen-vector.png",
-    placement: [1.2, 12.9, 97],
-    blurRegions: [[40.8, 32.4, 13, 18.3]]
+    placement: [1.2, 12.9, 97]
   }
 };
 
@@ -215,109 +210,7 @@ const FINAL_RENDER_PROJECTS = [
   };
 });
 
-const FOOTWEAR_LOGO_BLURS = {
-  "assets/Footwear/Aster/aster-01.webp": [[41, 38, 13, 26], [39, 14, 4, 7], [8, 32, 4.5, 6]],
-  "assets/Footwear/Aster/aster-02.webp": [[40, 33, 15, 34], [38, 3, 4, 8], [3.5, 26, 4.5, 8]],
-  "assets/Footwear/Aster/aster-03.webp": [[41, 38, 13, 26], [39, 14, 4, 7], [8, 32, 4.5, 6]],
-  "assets/Footwear/Aster/aster-04.webp": [[41, 38, 13, 26], [39, 14, 4, 7], [8, 32, 4.5, 6]],
-  "assets/Footwear/Aster/aster-05.webp": [[41.5, 38, 13.5, 26], [39, 13, 4, 8], [8, 32, 4.5, 6]],
-  "assets/Footwear/Aster/aster-06.webp": [[41, 38, 13.5, 26], [39, 14, 4, 7], [8, 32, 4.5, 6]],
-  "assets/Footwear/Beacon/beacon-01.webp": [[47, 41, 12, 14], [41, 18, 5, 6], [2, 29, 7, 14]],
-  "assets/Footwear/Beacon/beacon-02.webp": [[47, 41, 12, 14], [41, 18, 5, 6], [2, 29, 7, 14]],
-  "assets/Footwear/Beacon/beacon-03.webp": [[47, 41, 12, 14], [41, 18, 5, 6], [2, 29, 7, 14]],
-  "assets/Footwear/Beacon/beacon-04.webp": [[47, 41, 12, 14], [41, 18, 5, 6], [2, 29, 7, 14]],
-  "assets/Footwear/Cinder/cinder-01.webp": [[4, 32, 5, 12]],
-  "assets/Footwear/Cinder/cinder-02.webp": [[4, 32, 5, 12]],
-  "assets/Footwear/Cinder/cinder-03.webp": [[4, 32, 5, 12]],
-  "assets/Footwear/Dapple/dapple-01.webp": [[46, 35, 10, 11], [37, 16, 5, 7]],
-  "assets/Footwear/Dapple/dapple-02.webp": [[46, 35, 10, 11], [37, 16, 5, 7]],
-  "assets/Footwear/Dapple/dapple-03.webp": [[46, 35, 10, 11], [37, 16, 5, 7]],
-  "assets/Footwear/Dapple/dapple-04.webp": [[46, 35, 10, 11], [37, 16, 5, 7]],
-  "assets/Footwear/Ember/ember-01.webp": [[44.5, 47, 10, 9]],
-  "assets/Footwear/Ember/ember-02.webp": [[44.5, 47, 10, 9]],
-  "assets/Footwear/Ember/ember-03.webp": [[44.5, 47, 10, 9]],
-  "assets/Footwear/Ember/ember-04.webp": [[44.5, 47, 10, 9]],
-  "assets/Footwear/Fable/fable-01.webp": [[43, 74, 12, 6], [37, 15, 5, 7]],
-  "assets/Footwear/Fable/fable-02.webp": [[43, 74, 12, 6], [37, 15, 5, 7]],
-  "assets/Footwear/Fable/fable-03.webp": [[43, 74, 12, 6], [37, 15, 5, 7]],
-  "assets/Footwear/Fable/fable-04.webp": [[43, 74, 12, 6], [37, 15, 5, 7]],
-  "assets/Footwear/Fable/fable-05.webp": [[43, 74, 12, 6], [37, 15, 5, 7]],
-  "assets/Footwear/Fable/fable-06.webp": [[43, 74, 12, 6], [37, 15, 5, 7]],
-  "assets/Footwear/Fable/fable-07.webp": [[43, 74, 12, 6], [37, 14, 9, 10]],
-  "assets/Footwear/Grove/grove-01.webp": [[43, 70, 12, 6], [35, 20, 5, 7], [5, 35, 5, 15]],
-  "assets/Footwear/Grove/grove-02.webp": [[43, 70, 12, 6], [35, 20, 5, 7], [5, 35, 5, 15]],
-  "assets/Footwear/Grove/grove-03.webp": [[43, 70, 12, 6], [35, 20, 5, 7], [5, 35, 5, 15]],
-  "assets/Footwear/Grove/grove-04.webp": [[43, 70, 12, 6], [35, 20, 5, 7], [5, 35, 5, 15]],
-  "assets/Footwear/Grove/grove-05.webp": [[43, 70, 12, 6], [35, 20, 5, 7], [5, 35, 5, 15]],
-  "assets/Footwear/Harbor/harbor-01.webp": [[39, 20, 6, 11], [3, 36, 4, 7]],
-  "assets/Footwear/Harbor/harbor-02.webp": [[39, 20, 6, 11], [3, 36, 4, 7]],
-  "assets/Footwear/Harbor/harbor-03.webp": [[39, 20, 6, 11], [3, 36, 4, 7]],
-  "assets/Footwear/Harbor/harbor-04.webp": [[39, 20, 6, 11], [3, 36, 4, 7]],
-  "assets/Footwear/Harbor/harbor-05.webp": [[39, 20, 6, 11], [3, 36, 4, 7]],
-  "assets/Footwear/Harbor/harbor-06.webp": [[39, 20, 6, 11], [3, 36, 4, 7]],
-  "assets/Footwear/Harbor/harbor-11.webp": [],
-  "assets/Footwear/Harbor/harbor-12.webp": [],
-  "assets/Footwear/Indigo/indigo-01.webp": [[45, 45, 13, 22], [37, 8, 7, 10], [11, 40, 4, 11]],
-  "assets/Footwear/Indigo/indigo-02.webp": [[45, 45, 13, 22], [37, 8, 7, 10], [11, 40, 4, 11]],
-  "assets/Footwear/Indigo/indigo-03.webp": [[45, 45, 13, 22], [37, 8, 7, 10], [11, 40, 4, 11]],
-  "assets/Footwear/Indigo/indigo-04.webp": [[45, 45, 13, 22], [11, 40, 4, 11]],
-  "assets/Footwear/Juniper/juniper-vector.png": [[46, 33, 11, 13, 18], [10, 28, 6, 8]],
-  "assets/Footwear/Juniper/juniper-01.webp": [[47, 38, 11, 13], [43, 17, 5, 5], [11, 31, 5, 9]],
-  "assets/Footwear/Juniper/juniper-02.webp": [[47, 40, 11, 12], [43, 15, 4, 8], [11, 33, 5, 7]],
-  "assets/Footwear/Kestrel/kestrel-01.webp": [[50, 29, 11, 13]],
-  "assets/Footwear/Kestrel/kestrel-02.webp": [[50, 29, 11, 13]],
-  "assets/Footwear/Kestrel/kestrel-03.webp": [[50, 29, 11, 13]],
-  "assets/Footwear/Kestrel/kestrel-04.webp": [[50, 29, 11, 13]],
-  "assets/Footwear/Kestrel/kestrel-05.webp": [[50, 29, 11, 13]],
-  "assets/Footwear/Lantern/lantern-01.webp": [[39, 18, 4, 5]],
-  "assets/Footwear/Lantern/lantern-02.webp": [[39, 18, 4, 5]],
-  "assets/Footwear/Lantern/lantern-03.webp": [],
-  "assets/Footwear/Lantern/lantern-04.webp": [],
-  "assets/Footwear/Lantern/lantern-05.webp": [[39, 19, 3, 5]],
-  "assets/Footwear/Lantern/lantern-06.webp": [],
-  "assets/Footwear/Lantern/lantern-07.webp": [[33, 41, 5, 6, 40]],
-  "assets/Footwear/Lantern/lantern-08.webp": [[33, 41, 5, 6, 40]],
-  "assets/Footwear/Morrow/morrow-01.webp": [[7, 30, 4, 8], [50, 48, 8, 6]],
-  "assets/Footwear/Orbit/orbit-01.webp": [[7, 19, 4, 11]],
-  "assets/Footwear/Orbit/orbit-02.webp": [[8, 17, 4, 12]],
-  "assets/Footwear/Orbit/orbit-03.webp": [[4, 33, 5, 10]],
-  "assets/Footwear/Pebble/pebble-01.webp": [[53, 21, 8, 12]],
-  "assets/Footwear/Pebble/pebble-02.webp": [[53, 19, 9, 10]],
-  "assets/Footwear/Pebble/pebble-03.webp": [[53, 22, 8, 10]],
-  "assets/Footwear/Pebble/pebble-04.webp": [[40, 34, 10, 10], [43, 19, 4, 7]],
-  "assets/Footwear/Quartz/quartz-01.webp": [[40, 40, 11, 10]],
-  "assets/Footwear/Raven/raven-01.webp": [[40, 42, 15, 27], [36, 15, 6, 9], [8, 30, 6, 9]],
-  "assets/Footwear/Solstice/solstice-01.webp": [[44, 44, 9, 15], [39, 20, 5, 7], [7, 36, 4, 8]],
-  "assets/Footwear/Thistle/thistle-01.webp": [[47, 41, 12, 14], [41, 18, 5, 6], [2, 29, 7, 14]],
-  "assets/Footwear/Nimbus/nimbus-01.webp": [[51, 43, 4.8, 7]],
-  "assets/Footwear/Vale/vale-01.jpg": [[44.15, 43.5, 4.7, 21, 30], [8, 32, 4, 8], [38, 20, 4, 7]],
-  "assets/Footwear/Vale/vale-02.jpg": [[44.15, 43.5, 4.7, 21, 30], [8, 32, 4, 8], [38, 20, 4, 7]],
-  "assets/Footwear/Wren/wren-01.jpg": [[44.15, 43.5, 4.7, 21, 30], [8, 32, 4, 8], [38, 19, 4.5, 8]],
-  "assets/Footwear/Wren/wren-02.jpg": [[44.15, 43.5, 4.7, 21, 30], [8, 32, 4, 8], [39, 19, 4, 8]],
-  "assets/Footwear/Yarrow/yarrow-vector.png": [[44, 36, 9, 29, 30], [4, 16, 6, 16]],
-  "assets/Footwear/Yarrow/yarrow-01.jpg": [[45.9, 40.5, 4.7, 23, 30], [5.5, 25, 4.5, 9]],
-  "assets/Footwear/Yarrow/yarrow-02.jpg": [[45.9, 40.5, 4.7, 23, 30], [5.5, 25, 4.5, 9]],
-  "assets/Footwear/Zephyr/zephyr-vector.png": [[44, 26, 12, 16], [5, 15, 7, 18], [36, 1, 9, 18]],
-  "assets/Footwear/Zephyr/zephyr-01.jpg": [[44.75, 37.75, 9.5, 4.5, 18], [10, 28, 3.5, 9], [40, 16, 4.5, 8]],
-  "assets/Footwear/Zephyr/zephyr-02.png": [[44.25, 36.75, 9.5, 4.5, 18], [9, 27, 4, 9], [39, 16, 5, 9]],
-  "assets/Footwear/Zephyr/zephyr-03.jpg": [[44.25, 36.75, 9.5, 4.5, 18], [9, 27, 4, 9], [39, 16, 5, 9]],
-  "assets/Footwear/Zephyr/zephyr-04.jpg": [[44.75, 36.75, 9.5, 4.5, 18], [9, 27, 4, 9], [39, 16, 5, 9]],
-  "assets/Footwear/Aspen/aspen-vector.png": [[42, 31, 11, 16, 20]],
-  "assets/Footwear/Aspen/aspen-01.jpg": [[42.5, 39.5, 10, 4, 19]],
-  "assets/Footwear/Aspen/aspen-02.png": [[42.5, 39.5, 10, 4, 19]],
-  "assets/Footwear/Aspen/aspen-03.jpg": [[42.5, 39.5, 10, 4, 19]],
-  "assets/Footwear/Aspen/aspen-04.jpg": [[42.5, 39.5, 10, 4, 19]]
-};
-
-function renderFootwearLogoBlurs(imageSrc, regions = FOOTWEAR_LOGO_BLURS[imageSrc] || []) {
-  return regions.map(([left, top, width, height, angle = 0]) =>
-    `<span class="shoe-logo-blur" aria-hidden="true" style="--blur-left:${left}%;--blur-top:${top}%;--blur-width:${width}%;--blur-height:${height}%;--blur-angle:${angle}deg"></span>`
-  ).join("");
-}
-
 document.querySelectorAll(".home-card-footwear-frame").forEach(frame => {
-  const image = frame.querySelector("img");
-  frame.insertAdjacentHTML("beforeend", renderFootwearLogoBlurs(image.getAttribute("src")));
   sizeFootwearImage(frame);
   frame.classList.add("is-ready");
 });
@@ -356,8 +249,8 @@ const PROJECTS = [
   {
     id: "habitat-baskets",
     category: "industrial-design",
-    title: "Tiered Habitat Baskets",
-    subtitle: "Community Driven Fish Habitation",
+    title: "Fish Habitation Fall Semester",
+    subtitle: "Community-driven fish habitation solutions for the Rideau watershed.",
     specCode: "CAPSTONE PROJECT",
     thumb: "assets/School/Habitat-Baskets/img-01-hero-prototype.jpg",
     summary: [],
@@ -662,7 +555,7 @@ function renderPage(pageKey) {
         <span class="corner-tag top-left">Will Wingrove</span>
         ${project.thumb
           ? project.category === "footwear"
-            ? `<div class="footwear-card-frame"><img src="${project.thumb}" alt="${project.title}" loading="lazy" decoding="async">${renderFootwearLogoBlurs(project.thumb)}</div>`
+            ? `<div class="footwear-card-frame"><img src="${project.thumb}?v=2" alt="${project.title}" loading="lazy" decoding="async"></div>`
             : `<img src="${project.thumb}" alt="${project.title}" class="artboard-img" loading="lazy" decoding="async">`
           : `<div class="project-placeholder" aria-hidden="true">${project.title}</div>`}
         <span class="corner-tag bottom-right">${project.specCode}</span>
@@ -728,8 +621,6 @@ function appendCaseStudyItem(container, item) {
       heading.textContent = text;
       if (item.role === "title") {
         heading.id = "habitat-case-study-title";
-      } else if (item.key === "text-01-project-name") {
-        heading.className = "case-study-project-name";
       }
       container.append(heading);
     });
@@ -956,11 +847,11 @@ function createCaseStudySection(section, project) {
     const websiteLayout = document.createElement("div");
     websiteLayout.className = "case-study-website-layout";
     websiteLayout.append(
+      createHabitatMakerDemo(project.demo),
       createCaseStudyGallery(
         section.images.filter(isWebsiteImage),
         "case-study-gallery--website"
-      ),
-      createHabitatMakerDemo(project.demo)
+      )
     );
     sectionElement.append(websiteLayout);
     return sectionElement;
@@ -1239,17 +1130,16 @@ function openProject(project) {
       <div class="footwear-comparison-stage">
         <div class="footwear-comparison-layer footwear-comparison-realistic">
           <div class="footwear-comparison-realistic-frame">
-            <img src="${project.comparison.realistic}" alt="">
+            <img src="${project.comparison.realistic}?v=2" alt="">
           </div>
           <span class="footwear-comparison-label footwear-comparison-label--right" aria-hidden="true">RENDER</span>
         </div>
         <div class="footwear-comparison-layer footwear-comparison-artwork"${project.comparison.artworkBackground ? ` style="background:${project.comparison.artworkBackground}"` : ""}>
           <div class="footwear-comparison-artwork-frame" style="--artwork-left:${project.comparison.placement[0]}%;--artwork-top:${project.comparison.placement[1]}%;--artwork-width:${project.comparison.placement[2]}%">
-            <img src="${project.comparison.artwork}" alt="">
+            <img src="${project.comparison.artwork}?v=2" alt="">
           </div>
           <span class="footwear-comparison-label footwear-comparison-label--left" aria-hidden="true">COLOR BLOCK</span>
         </div>
-        ${renderFootwearLogoBlurs(project.comparison.realistic, project.comparison.blurRegions)}
         <svg class="footwear-comparison-divider" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <path class="footwear-comparison-divider-outline" vector-effect="non-scaling-stroke"></path>
           <path class="footwear-comparison-divider-line" vector-effect="non-scaling-stroke"></path>
@@ -1264,8 +1154,7 @@ function openProject(project) {
       ${project.gallery.map((imageSrc, index) => `
         <figure class="footwear-gallery-item">
           <div class="footwear-image-frame">
-            <img src="${imageSrc}" alt="${project.title}, image ${index + 1}" loading="lazy" decoding="async">
-            ${project.category === "footwear" ? renderFootwearLogoBlurs(imageSrc) : ""}
+            <img src="${imageSrc}${project.category === "footwear" ? "?v=2" : ""}" alt="${project.title}, image ${index + 1}" loading="lazy" decoding="async">
           </div>
           <figcaption>${project.title} / ${String(index + 1).padStart(2, "0")}</figcaption>
         </figure>

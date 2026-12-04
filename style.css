@@ -955,8 +955,12 @@ body {
   gap: clamp(1.25rem, 3vw, 2.25rem);
 }
 
-.case-study-gallery--website {
+.case-study-gallery.case-study-gallery--website {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.case-study-gallery--website figcaption {
+  overflow-wrap: anywhere;
 }
 
 .case-study-demo {
@@ -1016,10 +1020,6 @@ body {
   .case-study-gallery--insights,
   .case-study-gallery--physical {
     grid-template-columns: 1fr;
-  }
-
-  .case-study-gallery--website {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

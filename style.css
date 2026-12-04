@@ -218,19 +218,14 @@ body {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: max(100%, calc(62.5% * var(--image-ratio, 1.6)));
+  width: min(100%, calc(62.5% * var(--image-ratio, 1.6)));
   transform: translate(-50%, -50%);
-  transition: transform 0.55s var(--spring-ease);
 }
 
 .footwear-card-frame img {
   display: block;
   width: 100%;
   height: auto;
-}
-
-.artboard-card:hover .footwear-card-frame {
-  transform: translate(-50%, -50%) scale(1.03);
 }
 
 .project-placeholder {
@@ -318,6 +313,47 @@ body {
 .corner-tag.bottom-right {
   bottom: 0.65rem;
   right: 0.65rem;
+}
+
+.card-interaction-cue {
+  position: absolute;
+  z-index: 2;
+  bottom: 2.5rem;
+  left: 0.65rem;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid var(--border-line);
+  border-radius: 3px;
+  background: var(--artboard-white);
+  color: var(--ink-black);
+  font-size: 0.7rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.card-interaction-cue::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.4rem;
+  border-radius: 50%;
+  background: var(--callout-orange);
+  vertical-align: middle;
+}
+
+.artboard-card:hover .card-interaction-cue,
+.artboard-card:focus-visible .card-interaction-cue {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .card-interaction-cue { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-interaction-cue { transition: none; }
 }
 
 .card-footer {
@@ -1053,6 +1089,115 @@ body {
   font-weight: 600;
 }
 
+.footwear-comparison-heading {
+  width: min(100%, calc(80vh * 2000 / 1116));
+  margin: 0.25rem auto 1rem;
+}
+
+.footwear-comparison-heading span {
+  color: var(--callout-orange);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.footwear-comparison-heading h3 {
+  margin-top: 0.2rem;
+  color: var(--ink-black);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+}
+
+.footwear-comparison-stage {
+  position: relative;
+  width: min(100%, calc(80vh * 2000 / 1116));
+  aspect-ratio: 2000 / 1116;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.06);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  --split: 50%;
+}
+
+.footwear-comparison-stage:focus-within {
+  outline: 2px solid var(--callout-orange);
+  outline-offset: 4px;
+}
+
+.footwear-comparison-layer {
+  position: absolute;
+  inset: 0;
+  background: #f8f8f8;
+}
+
+.footwear-comparison-realistic-frame,
+.footwear-comparison-artwork-frame {
+  position: absolute;
+}
+
+.footwear-comparison-realistic-frame { inset: 0; }
+.footwear-comparison-artwork-frame { left: var(--artwork-left); top: var(--artwork-top); width: var(--artwork-width); }
+.footwear-comparison-layer img { width: 100%; height: auto; border-radius: 0; background: transparent; }
+.footwear-comparison-artwork { clip-path: var(--comparison-left-clip, inset(0 calc(100% - var(--split)) 0 0)); }
+.footwear-comparison-stage--artwork-base .footwear-comparison-artwork { clip-path: none; }
+.footwear-comparison-stage--artwork-base .footwear-comparison-realistic {
+  z-index: 1;
+  clip-path: var(--comparison-right-clip, inset(0 0 0 var(--split)));
+}
+
+.footwear-comparison-label {
+  position: absolute;
+  z-index: 1;
+  top: 0.75rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border-line);
+  border-radius: 3px;
+  background: var(--artboard-white);
+  color: var(--ink-charcoal);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.footwear-comparison-label--left { left: 0.75rem; }
+.footwear-comparison-label--right { right: 0.75rem; }
+
+.footwear-comparison-divider {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  pointer-events: none;
+}
+
+.footwear-comparison-divider-outline { stroke: rgba(17, 17, 17, 0.4); stroke-width: 4px; }
+.footwear-comparison-divider-line { stroke: var(--artboard-white); stroke-width: 2px; }
+
+.footwear-comparison figcaption {
+  width: min(100%, calc(80vh * 2000 / 1116));
+  margin: 0.4rem auto 0;
+  color: var(--ink-charcoal);
+  font-weight: 400;
+}
+
+.footwear-comparison input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 .project-hero-video video {
   display: block;
   width: 100%;
@@ -1122,7 +1267,13 @@ body {
 .home-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 .home-card { display: block; background: var(--artboard-white); border: 1px solid var(--border-line); border-radius: 8px; overflow: hidden; color: inherit; text-decoration: none; transition: transform 0.15s ease; }
 .home-card:hover { transform: translateY(-3px); }
-.home-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.home-card-images { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); aspect-ratio: 3 / 4; gap: 2px; background: var(--artboard-white); }
+.home-card-images img { width: 100%; height: 100%; min-height: 0; object-fit: cover; display: block; }
+.home-card[href="#footwear"] .home-card-images img { object-fit: contain; background: var(--artboard-white); }
+.home-card-footwear-image { display: grid; place-items: center; min-height: 0; overflow: hidden; }
+.home-card-footwear-frame { position: relative; width: min(100%, calc((66.666667% - 1px) * var(--image-ratio, 1.6))); visibility: hidden; }
+.home-card-footwear-frame.is-ready { visibility: visible; }
+.home-card-images .home-card-footwear-frame img { height: auto; }
 .home-card-text { padding: 1rem; }
 .home-card-text h3 { font-family: var(--font-display); margin-bottom: 0.35rem; }
 .home-card-text p { font-size: 0.9rem; color: var(--ink-charcoal); }

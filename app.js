@@ -7,7 +7,7 @@ const CATEGORIES = {
   "footwear": {
     step: "01 // Footwear Portfolio",
     title: "Footwear CAD/Renders",
-    desc: "From 0.25pt Illustrator vector linework and 3D volume inflation to 2026 CMF trend boards and composite Vizcom renders. Logos are blurred for legal reasons because my employer has only permitted me to display this work without logos."
+    desc: "A selection of work from my time at Marc Fisher Footwear, from 0.25pt Illustrator vector linework and 3D volume inflation to 2026 CMF trend boards and composite Vizcom renders. I primarily created renders for GUESS and Tommy Hilfiger. Logos are blurred for legal reasons because my employer has only permitted me to display this work without logos."
   },
   "industrial-design": {
     step: "02 // School Project Portfolio",
@@ -93,11 +93,47 @@ const FOOTWEAR_STYLES = [
   ["Umber", 5]
 ];
 
+const FOOTWEAR_COMPARISONS = {
+  Aster: {
+    realistic: "assets/Footwear/Aster/aster-01.webp",
+    artwork: "assets/Footwear/Aster/aster-02.webp",
+    placement: [5.3, 13.44, 89.3],
+    blurRegions: [[40.8, 37.4, 14, 26.8], [38.8, 13.8, 4.5, 8], [7.8, 31.8, 5, 7]]
+  },
+  Juniper: {
+    realistic: "assets/Footwear/Juniper/juniper-01.webp",
+    artwork: "assets/Footwear/Juniper/juniper-vector.png",
+    artworkBackground: "#fff",
+    placement: [-0.06, 6.02, 102.2],
+    blurRegions: [[45.8, 35, 13.6, 19], [42.7, 16.7, 5.6, 5.6], [9.8, 30.7, 6.8, 10.7]]
+  },
+  Yarrow: {
+    realistic: "assets/Footwear/Yarrow/yarrow-01.jpg",
+    artwork: "assets/Footwear/Yarrow/yarrow-vector.png",
+    placement: [1.8, 16.7, 96.4],
+    blurRegions: [[41.6, 39.2, 14, 26.2], [5.2, 24.7, 6.6, 15]]
+  },
+  Zephyr: {
+    realistic: "assets/Footwear/Zephyr/zephyr-02.png",
+    artwork: "assets/Footwear/Zephyr/zephyr-vector.png",
+    placement: [4.2, 15.4, 91.6],
+    blurRegions: [[43.7, 33, 12.1, 11.7], [8.4, 25.4, 7.2, 13], [36.8, 15.7, 9, 13.1]]
+  },
+  Aspen: {
+    realistic: "assets/Footwear/Aspen/aspen-02.png",
+    artwork: "assets/Footwear/Aspen/aspen-vector.png",
+    placement: [1.2, 12.9, 97],
+    blurRegions: [[40.8, 32.4, 13, 18.3]]
+  }
+};
+
 const FOOTWEAR_PROJECTS = FOOTWEAR_STYLES.map(([codename, imageCount]) => {
   const slug = codename.toLowerCase();
   const gallery = Array.from({ length: imageCount }, (_, index) =>
     `assets/Footwear/${codename}/${slug}-${String(index + 1).padStart(2, "0")}.webp`
   ).filter((_, index) => codename !== "Harbor" || index < 6 || index >= 10);
+  const thumb = gallery[0];
+  const comparison = FOOTWEAR_COMPARISONS[codename];
   return {
     id: `footwear-${slug}`,
     category: "footwear",
@@ -106,8 +142,9 @@ const FOOTWEAR_PROJECTS = FOOTWEAR_STYLES.map(([codename, imageCount]) => {
     specCode: "STYLE ARCHIVE",
     summary: [],
     boards: [],
-    thumb: gallery[0],
-    gallery
+    thumb,
+    gallery: comparison ? gallery.filter(image => image !== comparison.realistic && image !== comparison.artwork) : gallery,
+    comparison
   };
 });
 
@@ -131,7 +168,9 @@ const FINAL_RENDER_PROJECTS = [
   {
     id: "footwear-yarrow",
     title: "Style Yarrow",
+    thumb: "assets/Footwear/Yarrow/yarrow-01.jpg",
     gallery: [
+      "assets/Footwear/Yarrow/yarrow-vector.png",
       "assets/Footwear/Yarrow/yarrow-01.jpg",
       "assets/Footwear/Yarrow/yarrow-02.jpg"
     ]
@@ -139,7 +178,9 @@ const FINAL_RENDER_PROJECTS = [
   {
     id: "footwear-zephyr",
     title: "Style Zephyr",
+    thumb: "assets/Footwear/Zephyr/zephyr-02.png",
     gallery: [
+      "assets/Footwear/Zephyr/zephyr-vector.png",
       "assets/Footwear/Zephyr/zephyr-01.jpg",
       "assets/Footwear/Zephyr/zephyr-02.png",
       "assets/Footwear/Zephyr/zephyr-03.jpg",
@@ -149,24 +190,30 @@ const FINAL_RENDER_PROJECTS = [
   {
     id: "footwear-aspen",
     title: "Style Aspen",
+    thumb: "assets/Footwear/Aspen/aspen-01.jpg",
     gallery: [
-      "assets/Footwear/Aspen/aspen-01.jpg",
+      "assets/Footwear/Aspen/aspen-vector.png",
       "assets/Footwear/Aspen/aspen-02.png",
+      "assets/Footwear/Aspen/aspen-01.jpg",
       "assets/Footwear/Aspen/aspen-03.jpg",
       "assets/Footwear/Aspen/aspen-04.jpg"
     ]
   }
-].map(({ id, title, gallery }) => ({
-  id,
-  category: "footwear",
-  title,
-  subtitle: "Footwear style gallery",
-  specCode: "STYLE ARCHIVE",
-  summary: [],
-  boards: [],
-  thumb: gallery[0],
-  gallery
-}));
+].map(({ id, title, gallery, thumb = gallery[0] }) => {
+  const comparison = FOOTWEAR_COMPARISONS[title.replace("Style ", "")];
+  return {
+    id,
+    category: "footwear",
+    title,
+    subtitle: "Footwear style gallery",
+    specCode: "STYLE ARCHIVE",
+    summary: [],
+    boards: [],
+    thumb,
+    gallery: comparison ? gallery.filter(image => image !== comparison.realistic && image !== comparison.artwork) : gallery,
+    comparison
+  };
+});
 
 const FOOTWEAR_LOGO_BLURS = {
   "assets/Footwear/Aster/aster-01.webp": [[41, 38, 13, 26], [39, 14, 4, 7], [8, 32, 4.5, 6]],
@@ -214,6 +261,7 @@ const FOOTWEAR_LOGO_BLURS = {
   "assets/Footwear/Indigo/indigo-02.webp": [[45, 45, 13, 22], [37, 8, 7, 10], [11, 40, 4, 11]],
   "assets/Footwear/Indigo/indigo-03.webp": [[45, 45, 13, 22], [37, 8, 7, 10], [11, 40, 4, 11]],
   "assets/Footwear/Indigo/indigo-04.webp": [[45, 45, 13, 22], [11, 40, 4, 11]],
+  "assets/Footwear/Juniper/juniper-vector.png": [[46, 33, 11, 13, 18], [10, 28, 6, 8]],
   "assets/Footwear/Juniper/juniper-01.webp": [[47, 38, 11, 13], [43, 17, 5, 5], [11, 31, 5, 9]],
   "assets/Footwear/Juniper/juniper-02.webp": [[47, 40, 11, 12], [43, 15, 4, 8], [11, 33, 5, 7]],
   "assets/Footwear/Kestrel/kestrel-01.webp": [[50, 29, 11, 13]],
@@ -246,24 +294,33 @@ const FOOTWEAR_LOGO_BLURS = {
   "assets/Footwear/Vale/vale-02.jpg": [[44.15, 43.5, 4.7, 21, 30], [8, 32, 4, 8], [38, 20, 4, 7]],
   "assets/Footwear/Wren/wren-01.jpg": [[44.15, 43.5, 4.7, 21, 30], [8, 32, 4, 8], [38, 19, 4.5, 8]],
   "assets/Footwear/Wren/wren-02.jpg": [[44.15, 43.5, 4.7, 21, 30], [8, 32, 4, 8], [39, 19, 4, 8]],
+  "assets/Footwear/Yarrow/yarrow-vector.png": [[44, 36, 9, 29, 30], [4, 16, 6, 16]],
   "assets/Footwear/Yarrow/yarrow-01.jpg": [[45.9, 40.5, 4.7, 23, 30], [5.5, 25, 4.5, 9]],
   "assets/Footwear/Yarrow/yarrow-02.jpg": [[45.9, 40.5, 4.7, 23, 30], [5.5, 25, 4.5, 9]],
+  "assets/Footwear/Zephyr/zephyr-vector.png": [[44, 26, 12, 16], [5, 15, 7, 18], [36, 1, 9, 18]],
   "assets/Footwear/Zephyr/zephyr-01.jpg": [[44.75, 37.75, 9.5, 4.5, 18], [10, 28, 3.5, 9], [40, 16, 4.5, 8]],
   "assets/Footwear/Zephyr/zephyr-02.png": [[44.25, 36.75, 9.5, 4.5, 18], [9, 27, 4, 9], [39, 16, 5, 9]],
   "assets/Footwear/Zephyr/zephyr-03.jpg": [[44.25, 36.75, 9.5, 4.5, 18], [9, 27, 4, 9], [39, 16, 5, 9]],
   "assets/Footwear/Zephyr/zephyr-04.jpg": [[44.75, 36.75, 9.5, 4.5, 18], [9, 27, 4, 9], [39, 16, 5, 9]],
+  "assets/Footwear/Aspen/aspen-vector.png": [[42, 31, 11, 16, 20]],
   "assets/Footwear/Aspen/aspen-01.jpg": [[42.5, 39.5, 10, 4, 19]],
   "assets/Footwear/Aspen/aspen-02.png": [[42.5, 39.5, 10, 4, 19]],
   "assets/Footwear/Aspen/aspen-03.jpg": [[42.5, 39.5, 10, 4, 19]],
   "assets/Footwear/Aspen/aspen-04.jpg": [[42.5, 39.5, 10, 4, 19]]
 };
 
-function renderFootwearLogoBlurs(imageSrc) {
-  const regions = FOOTWEAR_LOGO_BLURS[imageSrc] || [];
+function renderFootwearLogoBlurs(imageSrc, regions = FOOTWEAR_LOGO_BLURS[imageSrc] || []) {
   return regions.map(([left, top, width, height, angle = 0]) =>
     `<span class="shoe-logo-blur" aria-hidden="true" style="--blur-left:${left}%;--blur-top:${top}%;--blur-width:${width}%;--blur-height:${height}%;--blur-angle:${angle}deg"></span>`
   ).join("");
 }
+
+document.querySelectorAll(".home-card-footwear-frame").forEach(frame => {
+  const image = frame.querySelector("img");
+  frame.insertAdjacentHTML("beforeend", renderFootwearLogoBlurs(image.getAttribute("src")));
+  sizeFootwearImage(frame);
+  frame.classList.add("is-ready");
+});
 
 function sizeFootwearImage(frame) {
   const image = frame.querySelector("img");
@@ -275,6 +332,8 @@ function sizeFootwearImage(frame) {
   image.addEventListener("load", setRatio, { once: true });
   if (image.complete) setRatio();
 }
+
+const ALL_FOOTWEAR_PROJECTS = [...FOOTWEAR_PROJECTS, ...FINAL_RENDER_PROJECTS];
 
 const PROJECTS = [
   {
@@ -292,8 +351,8 @@ const PROJECTS = [
       { label: "Open assignment PDF in a new tab", src: "assets/Footwear/MFF-Assignment.pdf" }
     ]
   },
-  ...FOOTWEAR_PROJECTS,
-  ...FINAL_RENDER_PROJECTS,
+  ...ALL_FOOTWEAR_PROJECTS.filter(project => project.comparison),
+  ...ALL_FOOTWEAR_PROJECTS.filter(project => !project.comparison),
   {
     id: "habitat-baskets",
     category: "industrial-design",
@@ -582,6 +641,11 @@ function renderPage(pageKey) {
 
   items.forEach(project => {
     const card = document.createElement(project.inProgress ? "article" : "a");
+    const interactions = [
+      project.comparison && "Image reveal",
+      (project.model || project.animatedModel) && "3D model",
+      project.demo && "Web preview"
+    ].filter(Boolean);
     card.className = "artboard-card";
     card.dataset.category = project.category;
     if (project.inProgress) {
@@ -602,6 +666,7 @@ function renderPage(pageKey) {
             : `<img src="${project.thumb}" alt="${project.title}" class="artboard-img" loading="lazy" decoding="async">`
           : `<div class="project-placeholder" aria-hidden="true">${project.title}</div>`}
         <span class="corner-tag bottom-right">${project.specCode}</span>
+        ${!project.inProgress && interactions.length ? `<span class="card-interaction-cue">Interactive: ${interactions.join(" + ")}</span>` : ""}
       </div>
       <div class="card-footer">
         <div>
@@ -956,6 +1021,122 @@ function createHabitatCaseStudy(project) {
   return article;
 }
 
+function setupFootwearComparison(figure) {
+  const stage = figure.querySelector(".footwear-comparison-stage");
+  const slider = figure.querySelector("input");
+  const dividerPaths = stage.querySelectorAll(".footwear-comparison-divider path");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let position = 50;
+  let lastMovement = 0;
+  let rippleFrame = 0;
+  let previewFrame = 0;
+  let interacted = false;
+
+  const drawDivider = (amplitude = 0, time = 0) => {
+    const width = stage.clientWidth;
+    const maxOffset = width ? Math.min(amplitude / width * 100, position, 100 - position) : 0;
+    const points = Array.from({ length: 41 }, (_, index) => {
+      const y = index / 40;
+      const wave = Math.sin((y - 0.5) * Math.PI * 4) *
+        Math.sin((y - 0.5) * Math.PI * 2 - time / 200);
+      return [position + maxOffset * wave, y * 100];
+    });
+    const clipPoints = points.map(([x, y]) => `${x}% ${y}%`).join(", ");
+    const path = points.map(([x, y], index) => `${index ? "L" : "M"} ${x} ${y}`).join(" ");
+    stage.style.setProperty("--comparison-left-clip", `polygon(0% 0%, ${clipPoints}, 0% 100%)`);
+    stage.style.setProperty("--comparison-right-clip", `polygon(${clipPoints}, 100% 100%, 100% 0%)`);
+    dividerPaths.forEach(line => line.setAttribute("d", path));
+  };
+
+  const animateRipple = time => {
+    const elapsed = time - lastMovement;
+    if (!stage.isConnected || reducedMotion.matches || elapsed >= 500) {
+      drawDivider();
+      rippleFrame = 0;
+      return;
+    }
+    drawDivider(5 * (1 - elapsed / 500), time);
+    rippleFrame = requestAnimationFrame(animateRipple);
+  };
+
+  const setPosition = value => {
+    position = Math.max(0, Math.min(100, value));
+    const rounded = Math.round(position);
+    slider.value = String(rounded);
+    slider.setAttribute("aria-valuetext", `${rounded}% color-blocked artwork, ${100 - rounded}% realistic render`);
+    stage.style.setProperty("--split", `${position}%`);
+    drawDivider();
+  };
+
+  const stopPreview = () => {
+    interacted = true;
+    if (previewFrame) cancelAnimationFrame(previewFrame);
+    previewFrame = 0;
+  };
+  slider.addEventListener("focus", stopPreview);
+  slider.addEventListener("input", () => {
+    stopPreview();
+    setPosition(Number(slider.value));
+  });
+  const setPointerPosition = event => {
+    stopPreview();
+    const bounds = stage.getBoundingClientRect();
+    setPosition((event.clientX - bounds.left) / bounds.width * 100);
+    if (!reducedMotion.matches) {
+      lastMovement = performance.now();
+      if (!rippleFrame) rippleFrame = requestAnimationFrame(animateRipple);
+    }
+  };
+  stage.addEventListener("pointerenter", event => {
+    if (event.pointerType !== "touch") setPointerPosition(event);
+  });
+  stage.addEventListener("pointerdown", event => {
+    if (event.pointerType === "touch") setPointerPosition(event);
+  });
+  stage.addEventListener("pointermove", event => {
+    if (event.pointerType !== "touch" || event.buttons) setPointerPosition(event);
+  });
+  const resetAtEdge = event => {
+    const bounds = stage.getBoundingClientRect();
+    const position = event.clientX <= bounds.left ? 0 :
+      event.clientX >= bounds.right ? 100 : Number(slider.value);
+    if (position === 0) {
+      setPosition(0);
+      stage.classList.remove("footwear-comparison-stage--artwork-base");
+    } else if (position === 100) {
+      setPosition(100);
+      stage.classList.add("footwear-comparison-stage--artwork-base");
+    }
+  };
+  stage.addEventListener("pointerleave", event => {
+    if (event.pointerType !== "touch") resetAtEdge(event);
+  });
+  stage.addEventListener("pointerup", event => {
+    if (event.pointerType === "touch") resetAtEdge(event);
+  });
+  setPosition(50);
+
+  Promise.all([...stage.querySelectorAll("img")].map(image => image.decode())).then(() => {
+    if (interacted || reducedMotion.matches || !stage.isConnected || !modal.open || stage.matches(":hover")) return;
+    let start;
+    const preview = time => {
+      if (!stage.isConnected || !modal.open) return;
+      if (reducedMotion.matches) {
+        setPosition(50);
+        return;
+      }
+      if (start === undefined) start = time;
+      const progress = Math.min((time - start) / 1800, 1);
+      setPosition(50 + 11 * Math.sin(progress * Math.PI * 2) * Math.sin(progress * Math.PI));
+      if (progress < 1) previewFrame = requestAnimationFrame(preview);
+      else previewFrame = 0;
+    };
+    previewFrame = requestAnimationFrame(preview);
+  }).catch(error => {
+    console.error("Could not load footwear comparison images:", error);
+  });
+}
+
 function openProject(project) {
   activeProject = project;
   const hasGallery = Array.isArray(project.gallery);
@@ -1049,6 +1230,35 @@ function openProject(project) {
       ${project.documents.map(doc => `<a class="doc-link" href="${encodeURI(doc.src)}" target="_blank" rel="noopener">${doc.label}</a>`).join("")}
     </div>` : "";
 
+  const comparisonHtml = project.comparison ? `
+    <figure class="footwear-gallery-item footwear-comparison">
+      <div class="footwear-comparison-heading">
+        <span>DESIGN IN MOTION</span>
+        <h3>From linework to life</h3>
+      </div>
+      <div class="footwear-comparison-stage">
+        <div class="footwear-comparison-layer footwear-comparison-realistic">
+          <div class="footwear-comparison-realistic-frame">
+            <img src="${project.comparison.realistic}" alt="">
+          </div>
+          <span class="footwear-comparison-label footwear-comparison-label--right" aria-hidden="true">RENDER</span>
+        </div>
+        <div class="footwear-comparison-layer footwear-comparison-artwork"${project.comparison.artworkBackground ? ` style="background:${project.comparison.artworkBackground}"` : ""}>
+          <div class="footwear-comparison-artwork-frame" style="--artwork-left:${project.comparison.placement[0]}%;--artwork-top:${project.comparison.placement[1]}%;--artwork-width:${project.comparison.placement[2]}%">
+            <img src="${project.comparison.artwork}" alt="">
+          </div>
+          <span class="footwear-comparison-label footwear-comparison-label--left" aria-hidden="true">COLOR BLOCK</span>
+        </div>
+        ${renderFootwearLogoBlurs(project.comparison.realistic, project.comparison.blurRegions)}
+        <svg class="footwear-comparison-divider" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path class="footwear-comparison-divider-outline" vector-effect="non-scaling-stroke"></path>
+          <path class="footwear-comparison-divider-line" vector-effect="non-scaling-stroke"></path>
+        </svg>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare color-blocked artwork and realistic render">
+      </div>
+      <figcaption>Move or drag across the shoe to reveal the transformation. Use the arrow keys to compare.</figcaption>
+    </figure>` : "";
+
   const galleryHtml = hasGallery ? `
     <div class="footwear-gallery" aria-label="${project.title} images">
       ${project.gallery.map((imageSrc, index) => `
@@ -1070,11 +1280,13 @@ function openProject(project) {
   if (hasCaseStudy) {
     modalBoards.replaceChildren(createHabitatCaseStudy(project));
   } else {
-    modalBoards.innerHTML = galleryHtml + animatedModelHtml +
+    modalBoards.innerHTML = comparisonHtml + galleryHtml + animatedModelHtml +
       (project.videoAfterBoards ? "" : heroVideoHtml) +
       modelHtml + demoHtml + featuresHtml + docsHtml + boardsHtml +
       (project.videoAfterBoards ? heroVideoHtml : "");
   }
+  const comparison = modalBoards.querySelector(".footwear-comparison");
+  if (comparison) setupFootwearComparison(comparison);
   modalBoards.querySelectorAll(".footwear-image-frame").forEach(sizeFootwearImage);
   if (project.animatedModel) modalBoards.querySelector(".worm-hero-model").after(modalIntro);
 

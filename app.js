@@ -16,7 +16,7 @@ const CATEGORIES = {
   },
   "personal": {
     step: "03 // Personal Portfolio",
-    title: "Personal Concepts & Fabrication",
+    title: "Personal Design Projects",
     desc: "Self-directed CAD assemblies, FDM 3D print iterations, and rapid hardware experiments."
   },
   "lacrosse": {
@@ -30,6 +30,11 @@ const CATEGORIES = {
     desc: "Industrial design study at Carleton University, experience, and contact."
   }
 };
+
+const HABITAT_BASKETS_SECTIONS = window.HABITAT_BASKETS_SECTIONS;
+if (!Array.isArray(HABITAT_BASKETS_SECTIONS) || HABITAT_BASKETS_SECTIONS.length !== 10) {
+  throw new Error("Habitat Baskets case study data did not load correctly.");
+}
 
 const CARLETON_LACROSSE_SITE = {
   subtitle: "Men's lacrosse team website",
@@ -274,6 +279,29 @@ function sizeFootwearImage(frame) {
 const PROJECTS = [
   ...FOOTWEAR_PROJECTS,
   ...FINAL_RENDER_PROJECTS,
+  {
+    id: "habitat-baskets",
+    category: "industrial-design",
+    title: "Tiered Habitat Baskets",
+    subtitle: "Community Driven Fish Habitation",
+    specCode: "CAPSTONE PROJECT",
+    thumb: "assets/School/Habitat-Baskets/img-01-hero-prototype.jpg",
+    summary: [],
+    boards: [],
+    caseStudySections: HABITAT_BASKETS_SECTIONS,
+    processVideo: {
+      src: "assets/School/Habitat-Baskets/habitat-baskets-build-timelapse.mp4",
+      title: "Timelapse of the second Habitat Baskets prototype build",
+      caption: "Timelapse of the second prototype being assembled.",
+      poster: "assets/School/Habitat-Baskets/img-06-s4-full-stack.jpg"
+    },
+    demo: {
+      src: "https://wwgrove.github.io/Habitat-Maker-Prototype/",
+      title: "Structure Maker, Habitat Maker Prototype live website",
+      address: "wwgrove.github.io/Habitat-Maker-Prototype",
+      label: "Live Tool"
+    }
+  },
   {
     id: "rrcrc-connection",
     category: "industrial-design",
@@ -588,15 +616,339 @@ function renderPage(pageKey) {
 
 let activeProject = null;
 
+function appendCaseStudyText(target, text) {
+  const linkPattern = /<a href="(https:\/\/[^"]+)">([^<]+)<\/a>/g;
+  let offset = 0;
+  let match;
+
+  while ((match = linkPattern.exec(text))) {
+    target.append(document.createTextNode(text.slice(offset, match.index)));
+    const link = document.createElement("a");
+    link.href = new URL(match[1]).href;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "inline-link";
+    link.textContent = match[2];
+    target.append(link);
+    offset = linkPattern.lastIndex;
+  }
+
+  target.append(document.createTextNode(text.slice(offset)));
+}
+
+function appendCaseStudyItem(container, item) {
+  const values = Array.isArray(item.text) ? item.text : [item.text];
+
+  if (item.role === "title" || item.role === "heading") {
+    const headingTag = item.role === "title"
+      ? "h1"
+      : "h3";
+    values.forEach(text => {
+      const heading = document.createElement(headingTag);
+      heading.textContent = text;
+      if (item.role === "title") {
+        heading.id = "habitat-case-study-title";
+      } else if (item.key === "text-01-project-name") {
+        heading.className = "case-study-project-name";
+      }
+      container.append(heading);
+    });
+    return;
+  }
+
+  if (item.role === "bullets" || item.role === "credits") {
+    const list = document.createElement("ul");
+    list.className = item.role === "credits" ? "case-study-credits" : "case-study-list";
+    values.forEach(text => {
+      const listItem = document.createElement("li");
+      appendCaseStudyText(listItem, text);
+      list.append(listItem);
+    });
+    container.append(list);
+    return;
+  }
+
+  values.forEach(text => {
+    const paragraph = document.createElement("p");
+    if (item.role === "tagline") paragraph.className = "case-study-tagline";
+    if (item.role === "note") paragraph.className = "case-study-note";
+    appendCaseStudyText(paragraph, text);
+    container.append(paragraph);
+  });
+}
+
+function createCaseStudyGallery(images, modifier = "") {
+  if (!images.length) return null;
+
+  const gallery = document.createElement("div");
+  gallery.className = `case-study-gallery ${modifier}`.trim();
+  gallery.dataset.count = String(images.length);
+
+  images.forEach(image => {
+    const figure = document.createElement("figure");
+    figure.className = "case-study-figure";
+    const img = document.createElement("img");
+    img.src = image.asset;
+    img.alt = image.caption;
+    img.width = image.width;
+    img.height = image.height;
+    img.decoding = "async";
+    if (image.name !== "img-01-hero-prototype") img.loading = "lazy";
+    const imageFrame = document.createElement("div");
+    imageFrame.className = "case-study-image-frame";
+    imageFrame.append(img);
+    const caption = document.createElement("figcaption");
+    caption.textContent = image.caption;
+    figure.append(imageFrame, caption);
+    gallery.append(figure);
+  });
+
+  return gallery;
+}
+
+function createHabitatMakerDemo(demo) {
+  const container = document.createElement("div");
+  container.className = "case-study-demo";
+
+  const label = document.createElement("div");
+  label.className = "demo-label";
+  const badge = document.createElement("span");
+  badge.className = "demo-badge";
+  badge.textContent = demo.label;
+  label.append(badge);
+
+  const projectDemo = document.createElement("div");
+  projectDemo.className = "project-demo";
+  const chrome = document.createElement("div");
+  chrome.className = "demo-browser-chrome";
+  chrome.setAttribute("aria-hidden", "true");
+  chrome.innerHTML = `
+    <div class="demo-window-controls"><span></span><span></span><span></span></div>
+    <div class="demo-address-bar"><span class="demo-address-icon">⌕</span><span></span></div>
+    <span class="demo-browser-menu">⋮</span>`;
+  chrome.querySelector(".demo-address-bar span:last-child").textContent = demo.address;
+
+  const viewport = document.createElement("div");
+  viewport.className = "project-demo-viewport";
+  const iframe = document.createElement("iframe");
+  iframe.src = demo.src;
+  iframe.title = demo.title;
+  iframe.loading = "lazy";
+  iframe.allow = "fullscreen";
+  iframe.allowFullscreen = true;
+  viewport.append(iframe);
+  projectDemo.append(chrome, viewport);
+
+  const fallback = document.createElement("p");
+  fallback.className = "case-study-demo-fallback";
+  fallback.append(document.createTextNode("If the embed does not load, open "));
+  const link = document.createElement("a");
+  link.href = demo.src;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = demo.src;
+  fallback.append(link, document.createTextNode("."));
+
+  container.append(label, projectDemo, fallback);
+  return container;
+}
+
+function createCaseStudyVideo(videoData) {
+  const figure = document.createElement("figure");
+  figure.className = "case-study-video";
+
+  const video = document.createElement("video");
+  video.controls = true;
+  video.preload = "metadata";
+  video.playsInline = true;
+  video.poster = videoData.poster;
+  video.setAttribute("aria-label", videoData.title);
+
+  const source = document.createElement("source");
+  source.src = videoData.src;
+  source.type = "video/mp4";
+  const fallback = document.createElement("p");
+  fallback.append(document.createTextNode("Your browser does not support embedded video. "));
+  const link = document.createElement("a");
+  link.href = videoData.src;
+  link.textContent = "Open the timelapse video";
+  fallback.append(link);
+  video.append(source, fallback);
+
+  const caption = document.createElement("figcaption");
+  caption.textContent = videoData.caption;
+  figure.append(video, caption);
+  return figure;
+}
+
+function createCaseStudySection(section, project) {
+  const isHero = section.number === "01";
+  const sectionElement = document.createElement("section");
+  sectionElement.id = `section-${section.number}`;
+  sectionElement.className = `case-study-section case-study-section--${section.number}`;
+
+  if (isHero) {
+    sectionElement.setAttribute("aria-labelledby", "habitat-section-heading-01");
+    const layout = document.createElement("div");
+    layout.className = "case-study-hero-layout";
+    const copy = document.createElement("div");
+    copy.className = "case-study-copy case-study-hero-copy";
+    const titleItem = section.items.find(item => item.role === "title");
+    if (titleItem) appendCaseStudyItem(copy, titleItem);
+    const sectionHeading = document.createElement("h2");
+    sectionHeading.id = "habitat-section-heading-01";
+    sectionHeading.className = "case-study-hero-section-label";
+    sectionHeading.textContent = section.title;
+    copy.append(sectionHeading);
+    const summary = document.createElement("p");
+    summary.className = "case-study-summary";
+    summary.textContent = section.summary;
+    copy.append(summary);
+    section.items
+      .filter(item => item !== titleItem)
+      .forEach(item => appendCaseStudyItem(copy, item));
+
+    layout.append(copy, createCaseStudyGallery(section.images, "case-study-gallery--hero"));
+    sectionElement.append(layout);
+    return sectionElement;
+  }
+
+  const heading = document.createElement("h2");
+  heading.id = `habitat-section-heading-${section.number}`;
+  heading.textContent = section.title;
+  sectionElement.setAttribute("aria-labelledby", heading.id);
+  const header = document.createElement("header");
+  header.className = "case-study-section-header";
+  header.append(heading);
+  const summary = document.createElement("p");
+  summary.className = "case-study-summary";
+  summary.textContent = section.summary;
+  header.append(summary);
+  sectionElement.append(header);
+
+  if (section.number === "06") {
+    const stages = document.createElement("div");
+    stages.className = "case-study-stages";
+    for (let stageNumber = 1; stageNumber <= 4; stageNumber++) {
+      const stage = document.createElement("article");
+      stage.className = "case-study-stage";
+      section.items
+        .filter(item => item.key.indexOf(`text-06-stage${stageNumber}-`) === 0)
+        .forEach(item => appendCaseStudyItem(stage, item));
+      const stageImages = section.images.filter(image => image.name.indexOf(`-s${stageNumber}-`) !== -1);
+      const gallery = createCaseStudyGallery(stageImages, "case-study-gallery--process");
+      if (gallery) stage.append(gallery);
+      if (stageNumber === 4 && project.processVideo) {
+        stage.append(createCaseStudyVideo(project.processVideo));
+      }
+      stages.append(stage);
+    }
+    sectionElement.append(stages);
+    return sectionElement;
+  }
+
+  if (section.number === "08") {
+    const websiteHeadingIndex = section.items.findIndex(item => item.key === "text-08-website-heading");
+    const physicalItems = section.items.slice(0, websiteHeadingIndex);
+    const websiteItems = section.items.slice(websiteHeadingIndex);
+    const physicalCopy = document.createElement("div");
+    physicalCopy.className = "case-study-copy";
+    physicalItems.forEach(item => appendCaseStudyItem(physicalCopy, item));
+    sectionElement.append(physicalCopy);
+
+    const isWebsiteImage = image =>
+      image.name === "img-08-website-main-view" ||
+      image.name.startsWith("img-08-shape-") ||
+      image.name === "img-08-panel-design-sketch-ui" ||
+      image.name === "img-08-panel-shapes-on-basket" ||
+      image.name === "img-08-cut-layout-export";
+    const physicalGallery = createCaseStudyGallery(
+      section.images.filter(image => !isWebsiteImage(image)),
+      "case-study-gallery--physical"
+    );
+    if (physicalGallery) sectionElement.append(physicalGallery);
+
+    const websiteCopy = document.createElement("div");
+    websiteCopy.className = "case-study-copy";
+    websiteItems.forEach(item => appendCaseStudyItem(websiteCopy, item));
+    sectionElement.append(websiteCopy);
+
+    const websiteLayout = document.createElement("div");
+    websiteLayout.className = "case-study-website-layout";
+    websiteLayout.append(
+      createCaseStudyGallery(
+        section.images.filter(isWebsiteImage),
+        "case-study-gallery--website"
+      ),
+      createHabitatMakerDemo(project.demo)
+    );
+    sectionElement.append(websiteLayout);
+    return sectionElement;
+  }
+
+  if (section.number === "04") {
+    const copy = document.createElement("div");
+    copy.className = "case-study-copy";
+    section.items.forEach(item => appendCaseStudyItem(copy, item));
+    sectionElement.append(
+      copy,
+      createCaseStudyGallery(section.images, "case-study-gallery--research-timeline")
+    );
+    return sectionElement;
+  }
+
+  const layout = document.createElement("div");
+  layout.className = "case-study-section-layout";
+  const copy = document.createElement("div");
+  copy.className = "case-study-copy";
+  section.items.forEach(item => appendCaseStudyItem(copy, item));
+  layout.append(copy);
+  const galleryModifier = section.number === "03"
+    ? "case-study-gallery--problem"
+    : section.number === "07"
+      ? "case-study-gallery--insights"
+      : "";
+  const gallery = createCaseStudyGallery(section.images, galleryModifier);
+  if (gallery) layout.append(gallery);
+  sectionElement.append(layout);
+  return sectionElement;
+}
+
+function createHabitatCaseStudy(project) {
+  const article = document.createElement("article");
+  article.className = "case-study case-study--habitat";
+
+  const navigation = document.createElement("nav");
+  navigation.className = "case-study-nav";
+  navigation.setAttribute("aria-label", "Case study sections");
+  const links = document.createElement("ul");
+  project.caseStudySections.forEach(section => {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `#section-${section.number}`;
+    link.textContent = section.title;
+    item.append(link);
+    links.append(item);
+  });
+  navigation.append(links);
+  article.append(navigation);
+
+  project.caseStudySections.forEach(section => {
+    article.append(createCaseStudySection(section, project));
+  });
+  return article;
+}
+
 function openProject(project) {
   activeProject = project;
   const hasGallery = Array.isArray(project.gallery);
+  const hasCaseStudy = Array.isArray(project.caseStudySections);
   modalCategory.textContent = project.tools ? `${project.specCode} // ${project.tools}` : project.specCode;
   modalTitle.textContent = project.title;
 
   const summaries = Array.isArray(project.summary) ? project.summary : [project.summary];
-  modalIntro.hidden = hasGallery;
-  modalIntro.innerHTML = hasGallery ? "" : `
+  modalIntro.hidden = hasGallery || hasCaseStudy;
+  modalIntro.innerHTML = hasGallery || hasCaseStudy ? "" : `
     <div class="project-details">
       ${summaries.map(summary => `<p>${summary}</p>`).join("")}
     </div>
@@ -695,10 +1047,14 @@ function openProject(project) {
       <img src="${boardSrc}" alt="${project.title} - Board ${index + 1}" loading="lazy" decoding="async">
     </figure>
   `).join("") : "") + (project.books || []).map((_, i) => `<div data-book="${i}"></div>`).join("");
-  modalBoards.innerHTML = galleryHtml + animatedModelHtml +
-    (project.videoAfterBoards ? "" : heroVideoHtml) +
-    modelHtml + demoHtml + featuresHtml + docsHtml + boardsHtml +
-    (project.videoAfterBoards ? heroVideoHtml : "");
+  if (hasCaseStudy) {
+    modalBoards.replaceChildren(createHabitatCaseStudy(project));
+  } else {
+    modalBoards.innerHTML = galleryHtml + animatedModelHtml +
+      (project.videoAfterBoards ? "" : heroVideoHtml) +
+      modelHtml + demoHtml + featuresHtml + docsHtml + boardsHtml +
+      (project.videoAfterBoards ? heroVideoHtml : "");
+  }
   modalBoards.querySelectorAll(".footwear-image-frame").forEach(sizeFootwearImage);
   if (project.animatedModel) modalBoards.querySelector(".worm-hero-model").after(modalIntro);
 
@@ -707,6 +1063,12 @@ function openProject(project) {
   modal.showModal();
   document.body.style.overflow = "hidden";
   modal.scrollTop = 0;
+  if (hasCaseStudy && window.location.hash) {
+    const initialSection = document.getElementById(window.location.hash.slice(1));
+    if (initialSection?.classList.contains("case-study-section")) {
+      requestAnimationFrame(() => initialSection.scrollIntoView({ block: "start" }));
+    }
+  }
   if (project.model) mountWhenNear(modalBoards.querySelector(".model-stage"), () => mountModel(project.model));
   if (project.animatedModel) mountWhenNear(modalBoards.querySelector(".animated-model-stage"), () => mountAnimatedModel(project.animatedModel));
   openFloatingVideo(project.video);
@@ -1107,6 +1469,16 @@ schoolProjectTabs.querySelectorAll(".school-project-tab").forEach(tab => {
 window.addEventListener("hashchange", () => {
   const hash = window.location.hash.replace("#", "") || "home";
   if (new URLSearchParams(window.location.search).has("project")) {
+    const sectionTarget = activeProject?.caseStudySections
+      ? document.getElementById(hash)
+      : null;
+    if (sectionTarget?.classList.contains("case-study-section")) {
+      sectionTarget.scrollIntoView({
+        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "start"
+      });
+      return;
+    }
     closeProject();
     return;
   }

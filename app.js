@@ -277,6 +277,21 @@ function sizeFootwearImage(frame) {
 }
 
 const PROJECTS = [
+  {
+    id: "footwear-mff-assignment",
+    category: "footwear",
+    title: "MFF Assignment",
+    subtitle: "Footwear assignment PDF",
+    specCode: "ASSIGNMENT",
+    thumb: "assets/Footwear/MFF-Assignment/mff-assignment-page-01.webp",
+    summary: [],
+    boards: Array.from({ length: 4 }, (_, index) =>
+      `assets/Footwear/MFF-Assignment/mff-assignment-page-${String(index + 1).padStart(2, "0")}.webp`
+    ),
+    documents: [
+      { label: "Open assignment PDF in a new tab", src: "assets/Footwear/MFF-Assignment.pdf" }
+    ]
+  },
   ...FOOTWEAR_PROJECTS,
   ...FINAL_RENDER_PROJECTS,
   {
@@ -905,9 +920,11 @@ function createCaseStudySection(section, project) {
   layout.append(copy);
   const galleryModifier = section.number === "03"
     ? "case-study-gallery--problem"
-    : section.number === "07"
-      ? "case-study-gallery--insights"
-      : "";
+    : section.number === "02"
+      ? "case-study-gallery--overview"
+      : section.number === "07"
+        ? "case-study-gallery--insights"
+        : "";
   const gallery = createCaseStudyGallery(section.images, galleryModifier);
   if (gallery) layout.append(gallery);
   sectionElement.append(layout);
@@ -947,8 +964,11 @@ function openProject(project) {
   modalTitle.textContent = project.title;
 
   const summaries = Array.isArray(project.summary) ? project.summary : [project.summary];
-  modalIntro.hidden = hasGallery || hasCaseStudy;
-  modalIntro.innerHTML = hasGallery || hasCaseStudy ? "" : `
+  const hasIntroContent = Boolean(project.tools) ||
+    summaries.some(summary => typeof summary === "string" && summary.trim());
+  const hideIntro = hasGallery || hasCaseStudy || !hasIntroContent;
+  modalIntro.hidden = hideIntro;
+  modalIntro.innerHTML = hideIntro ? "" : `
     <div class="project-details">
       ${summaries.map(summary => `<p>${summary}</p>`).join("")}
     </div>

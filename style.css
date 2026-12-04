@@ -887,6 +887,11 @@ body {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.case-study-gallery--overview {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 498px;
+}
+
 .case-study-video {
   display: grid;
   gap: 0.55rem;

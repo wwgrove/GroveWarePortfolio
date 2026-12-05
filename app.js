@@ -36,6 +36,18 @@ if (!Array.isArray(HABITAT_BASKETS_SECTIONS) || HABITAT_BASKETS_SECTIONS.length 
   throw new Error("Habitat Baskets case study data did not load correctly.");
 }
 
+const LOSSLESS_IMAGES = {
+  "assets/Footwear/Juniper/juniper-vector.png": "assets/lossless/d47f20733aa3835f.webp",
+  "assets/Footwear/Zephyr/zephyr-02.png": "assets/lossless/2de1b8d3c294fd8a.webp",
+  "assets/Footwear/Aspen/aspen-02.png": "assets/lossless/8981ac5a5f31937a.webp"
+};
+
+function imageMarkup(src, attributes, fallbackSuffix = "") {
+  const image = `<img src="${src}${fallbackSuffix}" ${attributes}>`;
+  const lossless = LOSSLESS_IMAGES[src];
+  return lossless ? `<picture><source srcset="${lossless}" type="image/webp">${image}</picture>` : image;
+}
+
 const CARLETON_LACROSSE_SITE = {
   subtitle: "Men's lacrosse team website",
   summary: [
@@ -258,7 +270,7 @@ const PROJECTS = [
     boards: [],
     caseStudySections: HABITAT_BASKETS_SECTIONS,
     processVideo: {
-      src: "assets/School/Habitat-Baskets/habitat-baskets-build-timelapse.mp4",
+      src: "assets/School/Habitat-Baskets/habitat-baskets-build-timelapse-web.mp4",
       title: "Timelapse of the second Habitat Baskets prototype build",
       caption: "Timelapse of the second prototype being assembled.",
       poster: "assets/School/Habitat-Baskets/img-06-s4-full-stack.jpg"
@@ -389,7 +401,7 @@ const PROJECTS = [
       "The mechanism evolved from an initial push-rod and lobe-cam prototype to circular cams and gears that drive the axles and create smoother movement."
     ],
     heroVideo: {
-      src: "assets/School/Worm at the Disco/GIZMO_1_1.mp4",
+      src: "assets/School/Worm at the Disco/GIZMO_1_1-web.mp4",
       poster: "assets/School/Worm at the Disco/worm-gallery.webp",
       title: "Worm at the Disco automaton in motion"
     },
@@ -552,7 +564,7 @@ function renderPage(pageKey) {
         <span class="corner-tag top-left">Will Wingrove</span>
         ${project.thumb
           ? project.category === "footwear"
-            ? `<div class="footwear-card-frame"><img src="${project.thumb}?v=2" alt="${project.title}" loading="lazy" decoding="async"></div>`
+            ? `<div class="footwear-card-frame">${imageMarkup(project.thumb, `alt="${project.title}" loading="lazy" decoding="async"`, "?v=2")}</div>`
             : `<img src="${project.thumb}" alt="${project.title}" class="artboard-img" loading="lazy" decoding="async">`
           : `<div class="project-placeholder" aria-hidden="true">${project.title}</div>`}
         <span class="corner-tag bottom-right">${project.specCode}</span>
@@ -656,12 +668,12 @@ function createCaseStudyGallery(images, modifier = "") {
     const figure = document.createElement("figure");
     figure.className = "case-study-figure";
     const img = document.createElement("img");
-    img.src = image.asset;
     img.alt = image.caption;
     img.width = image.width;
     img.height = image.height;
     img.decoding = "async";
     if (image.name !== "img-01-hero-prototype") img.loading = "lazy";
+    img.src = image.asset;
     const imageFrame = document.createElement("div");
     imageFrame.className = "case-study-image-frame";
     imageFrame.append(img);
@@ -699,9 +711,9 @@ function createHabitatMakerDemo(demo) {
   const viewport = document.createElement("div");
   viewport.className = "project-demo-viewport";
   const iframe = document.createElement("iframe");
-  iframe.src = demo.src;
   iframe.title = demo.title;
   iframe.loading = "lazy";
+  iframe.src = demo.src;
   iframe.allow = "fullscreen";
   iframe.allowFullscreen = true;
   viewport.append(iframe);
@@ -727,7 +739,7 @@ function createCaseStudyVideo(videoData) {
 
   const video = document.createElement("video");
   video.controls = true;
-  video.preload = "metadata";
+  video.preload = "none";
   video.playsInline = true;
   video.poster = videoData.poster;
   video.setAttribute("aria-label", videoData.title);
@@ -1119,13 +1131,13 @@ function openProject(project) {
       <div class="footwear-comparison-stage">
         <div class="footwear-comparison-layer footwear-comparison-realistic">
           <div class="footwear-comparison-realistic-frame">
-            <img src="${project.comparison.realistic}?v=2" alt="" draggable="false">
+            ${imageMarkup(project.comparison.realistic, 'alt="" draggable="false" decoding="async"', "?v=2")}
           </div>
           <span class="footwear-comparison-label footwear-comparison-label--right" aria-hidden="true">RENDER</span>
         </div>
         <div class="footwear-comparison-layer footwear-comparison-artwork"${project.comparison.artworkBackground ? ` style="background:${project.comparison.artworkBackground}"` : ""}>
           <div class="footwear-comparison-artwork-frame" style="--artwork-left:${project.comparison.placement[0]}%;--artwork-top:${project.comparison.placement[1]}%;--artwork-width:${project.comparison.placement[2]}%">
-            <img src="${project.comparison.artwork}?v=2" alt="" draggable="false">
+            ${imageMarkup(project.comparison.artwork, 'alt="" draggable="false" decoding="async"', "?v=2")}
           </div>
           <span class="footwear-comparison-label footwear-comparison-label--left" aria-hidden="true">COLOR BLOCK</span>
         </div>
@@ -1143,7 +1155,7 @@ function openProject(project) {
       ${project.gallery.map((imageSrc, index) => `
         <figure class="footwear-gallery-item">
           <div class="footwear-image-frame">
-            <img src="${imageSrc}${project.category === "footwear" ? "?v=2" : ""}" alt="${project.title}, image ${index + 1}" loading="lazy" decoding="async">
+            ${imageMarkup(imageSrc, `alt="${project.title}, image ${index + 1}" loading="lazy" decoding="async"`, project.category === "footwear" ? "?v=2" : "")}
           </div>
           <figcaption>${project.title} / ${String(index + 1).padStart(2, "0")}</figcaption>
         </figure>

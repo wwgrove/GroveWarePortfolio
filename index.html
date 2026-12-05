@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=habitat-baskets-33">
+  <link rel="stylesheet" href="style.css?v=media-34">
   <script type="importmap">
   { "imports": { "three": "./vendor/three/build/three.module.min.js", "three/addons/": "./vendor/three/examples/jsm/" } }
   </script>
@@ -48,16 +48,19 @@
           </div>
         </div>
         <div class="home-hero-image">
-          <img src="assets/about/will-hero.jpg" alt="Will Wingrove at an outdoor lacrosse event" width="1153" height="768">
+          <picture>
+            <source srcset="assets/lossless/26e886890587af56.webp" type="image/webp">
+            <img src="assets/about/will-hero.jpg" alt="Will Wingrove at an outdoor lacrosse event" width="1153" height="768" fetchpriority="high" decoding="async">
+          </picture>
         </div>
       </div>
       <div id="work" class="home-cards">
         <a class="home-card" href="#footwear">
           <div class="home-card-images">
-            <img src="assets/Footwear/Lantern/lantern-03.webp" alt="" loading="lazy">
+            <img src="assets/Footwear/Lantern/lantern-03.webp" alt="" loading="lazy" decoding="async">
             <div class="home-card-footwear-image">
               <div class="home-card-footwear-frame">
-                <img src="assets/Footwear/Beacon/beacon-01.webp?v=2" alt="" loading="lazy">
+                <img src="assets/Footwear/Beacon/beacon-01.webp?v=2" alt="" loading="lazy" decoding="async">
               </div>
             </div>
           </div>
@@ -120,7 +123,7 @@
           <p>I built the <a class="inline-link" href="https://www.carletonlacrosse.ca" target="_blank" rel="noopener noreferrer">Carleton Lacrosse website</a> to bring schedules, stats, and recruiting information together for players, coaches, fans, and recruits.</p>
           <p>On game days, I troubleshoot equipment and make emergency gear repairs with safety regulations and league requirements in mind. I also source equipment, design, fabricate, and apply custom vinyl helmet decals, and work directly with factories on custom team gloves built to specification.</p>
         </div>
-        <img class="lacrosse-headshot" src="assets/Lacrosse/will-wingrove-headshot.jpg" alt="Will Wingrove, Carleton Ravens Men's Lacrosse web developer and equipment manager" width="1332" height="1332">
+        <img class="lacrosse-headshot" src="assets/Lacrosse/will-wingrove-headshot.jpg" alt="Will Wingrove, Carleton Ravens Men's Lacrosse web developer and equipment manager" width="1332" height="1332" loading="lazy" decoding="async">
       </div>
       <section class="experience-section" aria-labelledby="groveStringsTitle">
         <h2 id="groveStringsTitle">GroveStrings</h2>
@@ -196,7 +199,7 @@
         </div>
         <div class="about-column-right">
           <div class="portrait-frame">
-            <img class="portrait-img" src="assets/about/will-studio.jpg" alt="Will Wingrove with the Ikuyo prototype during a Carleton studio review" width="1500" height="1125">
+            <img class="portrait-img" src="assets/about/will-studio.jpg" alt="Will Wingrove with the Ikuyo prototype during a Carleton studio review" width="1500" height="1125" loading="lazy" decoding="async">
             <span class="corner-tag top-left">Will Wingrove</span>
             <span class="corner-tag bottom-right">Carleton ID</span>
           </div>
@@ -327,6 +330,6 @@
   </dialog>
 
   <script src="assets/School/Habitat-Baskets/habitat-baskets-data.js?v=12"></script>
-  <script src="app.js?v=habitat-baskets-49"></script>
+  <script src="app.js?v=media-51"></script>
 </body>
 </html>

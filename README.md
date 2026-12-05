@@ -1,6 +1,12 @@
 # GroveWarePortfolio
 Will Wingrove Personal Portfolio
 
+## Optimized media
+
+The site uses smaller, fast-start MP4s for the project videos and lazy-loads images outside the initial view. A few large images have full-resolution, lossless WebP alternatives in `assets/lossless`; their decoded pixels were checked against the originals. Browsers that do not support WebP use the original images instead.
+
+When replacing one of these source images, update or remove its alternative in `app.js`, or in `index.html` for the homepage hero. Generate alternatives only from approved, logo-blurred footwear images, and verify that their dimensions and decoded pixels match the originals.
+
 ## Adding footwear
 
 1. Review every supplied image and identify any color-block artwork and matching realistic render. Add a comparison only when both are available, and check its alignment and both slider views.

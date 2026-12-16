@@ -561,7 +561,6 @@ function renderPage(pageKey) {
     }
     card.innerHTML = `
       <div class="artboard-stage">
-        <span class="corner-tag top-left">Will Wingrove</span>
         ${project.thumb
           ? project.category === "footwear"
             ? `<div class="footwear-card-frame">${imageMarkup(project.thumb, `alt="${project.title}" loading="lazy" decoding="async"`, "?v=2")}</div>`

@@ -33,7 +33,7 @@ const CATEGORIES = {
 
 const HABITAT_BASKETS_SECTIONS = window.HABITAT_BASKETS_SECTIONS;
 if (!Array.isArray(HABITAT_BASKETS_SECTIONS) || HABITAT_BASKETS_SECTIONS.length !== 10) {
-  throw new Error("Habitat Baskets case study data did not load correctly.");
+  throw new Error("Fish Habitation Fall Semester case study data did not load correctly.");
 }
 
 const LOSSLESS_IMAGES = {
@@ -271,7 +271,7 @@ const PROJECTS = [
     caseStudySections: HABITAT_BASKETS_SECTIONS,
     processVideo: {
       src: "assets/School/Habitat-Baskets/habitat-baskets-build-timelapse-web.mp4",
-      title: "Timelapse of the second Habitat Baskets prototype build",
+      title: "Timelapse of the second Fish Habitation Fall Semester prototype build",
       caption: "Timelapse of the second prototype being assembled.",
       poster: "assets/School/Habitat-Baskets/img-06-s4-full-stack.jpg"
     },
@@ -553,11 +553,7 @@ function renderPage(pageKey) {
     if (project.inProgress) {
       card.tabIndex = 0;
     } else {
-      const url = new URL(window.location.href);
-      url.search = "";
-      url.searchParams.set("project", project.id);
-      url.hash = "";
-      card.href = `${url.pathname}${url.search}`;
+      card.href = `/project/${project.id}/`;
     }
     card.innerHTML = `
       <div class="artboard-stage">
@@ -898,7 +894,7 @@ function createHabitatCaseStudy(project) {
   project.caseStudySections.forEach(section => {
     const item = document.createElement("li");
     const link = document.createElement("a");
-    link.href = `#section-${section.number}`;
+    link.href = `/project/${project.id}/section-${section.number}/`;
     link.textContent = section.title;
     item.append(link);
     links.append(item);
@@ -1185,8 +1181,9 @@ function openProject(project) {
   document.body.classList.add("project-open");
   document.body.style.overflow = "hidden";
   modal.scrollTop = 0;
-  if (hasCaseStudy && window.location.hash) {
-    const initialSection = document.getElementById(window.location.hash.slice(1));
+  if (hasCaseStudy) {
+    const section = window.location.pathname.match(/\/(section-\d+)\/?$/)?.[1] || window.location.hash.slice(1);
+    const initialSection = document.getElementById(section);
     if (initialSection?.classList.contains("case-study-section")) {
       requestAnimationFrame(() => initialSection.scrollIntoView({ block: "start" }));
     }
@@ -1392,14 +1389,14 @@ function closeProject() {
   document.body.style.overflow = "";
 
   const url = new URL(window.location.href);
-  if (url.searchParams.has("project")) {
+  if (activeProject) {
     const hashPage = url.hash.slice(1);
     const pageKey = CATEGORIES[hashPage] ? hashPage : activeProject?.category || "home";
     url.searchParams.delete("project");
-    url.hash = pageKey === "home" ? "" : pageKey;
-    history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`);
+    const destination = pageKey === "home" ? "/" : `/${pageKey}/`;
+    history.replaceState(null, "", `${destination}${url.search}`);
     renderPage(pageKey);
-    document.title = "Will Wingrove — Industrial Design & Footwear CAD";
+    document.title = pageKey === "home" ? "Will Wingrove — Design Portfolio" : `${CATEGORIES[pageKey].title} — Will Wingrove`;
   }
   activeProject = null;
 }
@@ -1576,7 +1573,7 @@ function renderLacrossePage() {
 
 navTabs.forEach(tab => {
   tab.addEventListener("click", () => {
-    window.location.hash = tab.dataset.page;
+    window.location.href = tab.dataset.page === "home" ? "/" : `/${tab.dataset.page}/`;
   });
 });
 
@@ -1594,11 +1591,12 @@ schoolProjectTabs.querySelectorAll(".school-project-tab").forEach(tab => {
 
 window.addEventListener("hashchange", () => {
   const hash = window.location.hash.replace("#", "") || "home";
-  if (new URLSearchParams(window.location.search).has("project")) {
+  if (activeProject) {
     const sectionTarget = activeProject?.caseStudySections
       ? document.getElementById(hash)
       : null;
     if (sectionTarget?.classList.contains("case-study-section")) {
+      history.replaceState(null, "", `/project/${activeProject.id}/${hash}/${window.location.search}`);
       sectionTarget.scrollIntoView({
         behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         block: "start"
@@ -1624,12 +1622,27 @@ modal.addEventListener("click", e => {
 });
 
 const startHash = window.location.hash.replace("#", "") || "home";
-const requestedProjectId = new URLSearchParams(window.location.search).get("project");
+const route = window.location.pathname.match(/^\/project\/([^/]+)(?:\/(section-\d+))?\/?$/);
+const pageRoute = window.location.pathname.match(/^\/([^/]+)\/?$/);
+const requestedProjectId = new URLSearchParams(window.location.search).get("project") || route?.[1];
 const requestedProject = PROJECTS.find(project => project.id === requestedProjectId && !project.inProgress);
 if (requestedProject) {
+  if (!route && (!requestedProject.isConcept || SHOW_SCHOOL_CONCEPTS)) {
+    const section = requestedProject.caseStudySections?.find(item => `section-${item.number}` === startHash);
+    const destination = `/project/${requestedProject.id}/${section ? `section-${section.number}/` : ""}`;
+    const oldUrl = new URL(window.location.href);
+    oldUrl.searchParams.delete("project");
+    history.replaceState(null, "", `${destination}${oldUrl.search}${section ? "" : oldUrl.hash}`);
+  }
   renderPage("home");
-  document.title = `${requestedProject.title} — Will Wingrove`;
+  const section = requestedProject.caseStudySections?.find(item => `section-${item.number}` === (route?.[2] || startHash));
+  document.title = `${section ? `${section.title} | ` : ""}${requestedProject.title} — Will Wingrove`;
   openProject(requestedProject);
 } else {
-  renderPage(startHash);
+  const pageKey = pageRoute?.[1] || startHash;
+  if (!pageRoute && (CATEGORIES[startHash] || startHash === "work" || startHash === "contact") && window.location.hash) {
+    const destination = startHash === "home" ? "/" : `/${startHash}/`;
+    history.replaceState(null, "", `${destination}${window.location.search}`);
+  }
+  renderPage(pageKey);
 }

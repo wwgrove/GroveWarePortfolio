@@ -39,7 +39,7 @@ for (const project of PROJECTS.filter(item => !item.inProgress && (!item.isConce
   pages.push({
     route: `/share/project/${project.id}/`, key: `project-${project.id}`,
     title: `${project.title} — Will Wingrove`,
-    description: shorten(summary || `${project.title}: ${project.subtitle}. A project by Will Wingrove.`),
+    description: shorten(summary || `${project.title}: ${project.subtitle}${/[.!?]$/.test(project.subtitle) ? "" : "."} A project by Will Wingrove.`),
     image: project.thumb, alt: `${project.title} by Will Wingrove`
   });
   for (const section of project.caseStudySections || []) {

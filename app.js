@@ -553,7 +553,7 @@ function renderPage(pageKey) {
     if (project.inProgress) {
       card.tabIndex = 0;
     } else {
-      card.href = `/share/project/${project.id}/`;
+      card.href = `/project/${project.id}/`;
     }
     card.innerHTML = `
       <div class="artboard-stage">
@@ -894,7 +894,7 @@ function createHabitatCaseStudy(project) {
   project.caseStudySections.forEach(section => {
     const item = document.createElement("li");
     const link = document.createElement("a");
-    link.href = `/share/project/${project.id}/section-${section.number}/`;
+    link.href = `/project/${project.id}/section-${section.number}/`;
     link.textContent = section.title;
     item.append(link);
     links.append(item);
@@ -1393,7 +1393,7 @@ function closeProject() {
     const hashPage = url.hash.slice(1);
     const pageKey = CATEGORIES[hashPage] ? hashPage : activeProject?.category || "home";
     url.searchParams.delete("project");
-    const destination = pageKey === "home" ? "/" : `/share/${pageKey}/`;
+    const destination = pageKey === "home" ? "/" : `/${pageKey}/`;
     history.replaceState(null, "", `${destination}${url.search}`);
     renderPage(pageKey);
     document.title = pageKey === "home" ? "Will Wingrove — Design Portfolio" : `${CATEGORIES[pageKey].title} — Will Wingrove`;
@@ -1573,7 +1573,7 @@ function renderLacrossePage() {
 
 navTabs.forEach(tab => {
   tab.addEventListener("click", () => {
-    window.location.href = tab.dataset.page === "home" ? "/" : `/share/${tab.dataset.page}/`;
+    window.location.href = tab.dataset.page === "home" ? "/" : `/${tab.dataset.page}/`;
   });
 });
 
@@ -1596,7 +1596,7 @@ window.addEventListener("hashchange", () => {
       ? document.getElementById(hash)
       : null;
     if (sectionTarget?.classList.contains("case-study-section")) {
-      history.replaceState(null, "", `/share/project/${activeProject.id}/${hash}/${window.location.search}`);
+      history.replaceState(null, "", `/project/${activeProject.id}/${hash}/${window.location.search}`);
       sectionTarget.scrollIntoView({
         behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         block: "start"
@@ -1622,14 +1622,14 @@ modal.addEventListener("click", e => {
 });
 
 const startHash = window.location.hash.replace("#", "") || "home";
-const route = window.location.pathname.match(/^\/share\/project\/([^/]+)(?:\/(section-\d+))?\/?$/);
-const pageRoute = window.location.pathname.match(/^\/share\/([^/]+)\/?$/);
+const route = window.location.pathname.match(/^\/project\/([^/]+)(?:\/(section-\d+))?\/?$/);
+const pageRoute = window.location.pathname.match(/^\/([^/]+)\/?$/);
 const requestedProjectId = new URLSearchParams(window.location.search).get("project") || route?.[1];
 const requestedProject = PROJECTS.find(project => project.id === requestedProjectId && !project.inProgress);
 if (requestedProject) {
   if (!route && (!requestedProject.isConcept || SHOW_SCHOOL_CONCEPTS)) {
     const section = requestedProject.caseStudySections?.find(item => `section-${item.number}` === startHash);
-    const destination = `/share/project/${requestedProject.id}/${section ? `section-${section.number}/` : ""}`;
+    const destination = `/project/${requestedProject.id}/${section ? `section-${section.number}/` : ""}`;
     const oldUrl = new URL(window.location.href);
     oldUrl.searchParams.delete("project");
     history.replaceState(null, "", `${destination}${oldUrl.search}${section ? "" : oldUrl.hash}`);
@@ -1641,7 +1641,7 @@ if (requestedProject) {
 } else {
   const pageKey = pageRoute?.[1] || startHash;
   if (!pageRoute && (CATEGORIES[startHash] || startHash === "work" || startHash === "contact") && window.location.hash) {
-    const destination = startHash === "home" ? "/" : `/share/${startHash}/`;
+    const destination = startHash === "home" ? "/" : `/${startHash}/`;
     history.replaceState(null, "", `${destination}${window.location.search}`);
   }
   renderPage(pageKey);

@@ -20,13 +20,13 @@ const { PROJECTS, CATEGORIES, SHOW_SCHOOL_CONCEPTS } = context.shareData;
 const origin = "https://www.willwingrove.com";
 const pages = [
   { route: "/", key: "home", title: "Will Wingrove — Design Portfolio", description: "Industrial design, footwear, personal projects, and lacrosse by Will Wingrove.", image: "assets/about/will-hero.jpg", alt: "Will Wingrove at an outdoor lacrosse event" },
-  { route: "/share/work/", key: "work", title: "Work — Will Wingrove", description: "Explore Will Wingrove's footwear, industrial design, personal projects, and lacrosse work.", image: "assets/School/Habitat-Baskets/img-01-hero-prototype.jpg", alt: "Fish habitation prototype" },
-  { route: "/share/footwear/", key: "footwear", title: "Footwear — Will Wingrove", description: "Footwear CADs, style studies, and presentation renders by Will Wingrove.", image: "assets/Footwear/Lantern/lantern-03.webp", alt: "Footwear style Lantern" },
-  { route: "/share/industrial-design/", key: "industrial-design", title: "Industrial Design Studio — Will Wingrove", description: CATEGORIES["industrial-design"].desc, image: "assets/School/Habitat-Baskets/img-01-hero-prototype.jpg", alt: "Fish habitation prototype" },
-  { route: "/share/personal/", key: "personal", title: "Personal Projects — Will Wingrove", description: CATEGORIES.personal.desc, image: "assets/Personal/Hoode/hoode-board-1.webp", alt: "Hoode fishing lure design" },
-  { route: "/share/lacrosse/", key: "lacrosse", title: "Lacrosse — Will Wingrove", description: CATEGORIES.lacrosse.desc, image: "assets/Lacrosse/stick-gallery/IMG_9222.webp", alt: "Hand-strung lacrosse stick" },
-  { route: "/share/about/", key: "about", title: "About — Will Wingrove", description: "Meet Will Wingrove, an industrial design student and footwear designer at Carleton University.", image: "assets/about/will-hero.jpg", alt: "Will Wingrove at an outdoor lacrosse event" },
-  { route: "/share/contact/", key: "contact", title: "Contact — Will Wingrove", description: "Get in touch with industrial designer Will Wingrove.", image: "assets/about/will-hero.jpg", alt: "Will Wingrove at an outdoor lacrosse event" }
+  { route: "/work/", key: "work", title: "Work — Will Wingrove", description: "Explore Will Wingrove's footwear, industrial design, personal projects, and lacrosse work.", image: "assets/School/Habitat-Baskets/img-01-hero-prototype.jpg", alt: "Fish habitation prototype" },
+  { route: "/footwear/", key: "footwear", title: "Footwear — Will Wingrove", description: "Footwear CADs, style studies, and presentation renders by Will Wingrove.", image: "assets/Footwear/Lantern/lantern-03.webp", alt: "Footwear style Lantern" },
+  { route: "/industrial-design/", key: "industrial-design", title: "Industrial Design Studio — Will Wingrove", description: CATEGORIES["industrial-design"].desc, image: "assets/School/Habitat-Baskets/img-01-hero-prototype.jpg", alt: "Fish habitation prototype" },
+  { route: "/personal/", key: "personal", title: "Personal Projects — Will Wingrove", description: CATEGORIES.personal.desc, image: "assets/Personal/Hoode/hoode-board-1.webp", alt: "Hoode fishing lure design" },
+  { route: "/lacrosse/", key: "lacrosse", title: "Lacrosse — Will Wingrove", description: CATEGORIES.lacrosse.desc, image: "assets/Lacrosse/stick-gallery/IMG_9222.webp", alt: "Hand-strung lacrosse stick" },
+  { route: "/about/", key: "about", title: "About — Will Wingrove", description: "Meet Will Wingrove, an industrial design student and footwear designer at Carleton University.", image: "assets/about/will-hero.jpg", alt: "Will Wingrove at an outdoor lacrosse event" },
+  { route: "/contact/", key: "contact", title: "Contact — Will Wingrove", description: "Get in touch with industrial designer Will Wingrove.", image: "assets/about/will-hero.jpg", alt: "Will Wingrove at an outdoor lacrosse event" }
 ];
 
 function shorten(text) {
@@ -37,7 +37,7 @@ function shorten(text) {
 for (const project of PROJECTS.filter(item => !item.inProgress && (!item.isConcept || SHOW_SCHOOL_CONCEPTS))) {
   const summary = Array.isArray(project.summary) ? project.summary[0] : project.summary;
   pages.push({
-    route: `/share/project/${project.id}/`, key: `project-${project.id}`,
+    route: `/project/${project.id}/`, key: `project-${project.id}`,
     title: `${project.title} — Will Wingrove`,
     description: shorten(summary || `${project.title}: ${project.subtitle}${/[.!?]$/.test(project.subtitle) ? "" : "."} A project by Will Wingrove.`),
     image: project.thumb, alt: `${project.title} by Will Wingrove`
@@ -45,7 +45,7 @@ for (const project of PROJECTS.filter(item => !item.inProgress && (!item.isConce
   for (const section of project.caseStudySections || []) {
     const body = section.items.find(item => item.role === "body" || item.role === "tagline");
     pages.push({
-      route: `/share/project/${project.id}/section-${section.number}/`,
+      route: `/project/${project.id}/section-${section.number}/`,
       key: `project-${project.id}-section-${section.number}`,
       title: `${section.title} | ${project.title} — Will Wingrove`,
       description: shorten(body?.text.join(" ") || `${section.title} in ${project.title}, by Will Wingrove.`),

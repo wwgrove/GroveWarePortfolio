@@ -5,27 +5,27 @@ const CATEGORIES = {
     desc: ""
   },
   "footwear": {
-    step: "01 // Footwear Portfolio",
+    step: "Footwear Portfolio",
     title: "Footwear CAD/Renders",
     desc: "A selection of work from my time at Marc Fisher Footwear, from 0.25pt Illustrator vector linework and 3D volume inflation to 2026 CMF trend boards and composite Vizcom renders. I primarily created renders for GUESS and Tommy Hilfiger. Logos are blurred for legal reasons because my employer has only permitted me to display this work without logos."
   },
   "industrial-design": {
-    step: "02 // Studio Portfolio",
+    step: "Studio Portfolio",
     title: "Industrial Design Studio",
     desc: "Human-centered hardware, ecological habitat systems, user journey research, and physical studio prototypes developed at Carleton University."
   },
   "personal": {
-    step: "03 // Personal Portfolio",
+    step: "Personal Portfolio",
     title: "Personal Design Projects",
     desc: "Self-directed CAD assemblies, FDM 3D print iterations, and rapid hardware experiments."
   },
   "lacrosse": {
-    step: "04 // Lacrosse",
+    step: "Lacrosse",
     title: "Lacrosse",
     desc: "Playing from middle school through the Carleton Ravens, and GroveStrings, custom lacrosse stick designs and stringing in Greenwich, Connecticut."
   },
   "about": {
-    step: "05 // Designer Profile",
+    step: "Designer Profile",
     title: "About & Contact",
     desc: "Industrial design study at Carleton University, experience, and contact."
   }

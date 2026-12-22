@@ -2,7 +2,7 @@ window.HABITAT_BASKETS_SECTIONS =
 [
     {
         "number":  "01",
-        "title":  "01 Hero",
+        "title":  "Hero",
         "items":  [
                       {
                           "key":  "text-01-title",
@@ -39,7 +39,7 @@ window.HABITAT_BASKETS_SECTIONS =
     },
     {
         "number":  "02",
-        "title":  "02 Overview",
+        "title":  "Overview",
         "items":  [
                       {
                           "key":  "text-02-technology",
@@ -128,7 +128,7 @@ window.HABITAT_BASKETS_SECTIONS =
     },
     {
         "number":  "03",
-        "title":  "03 Problem + Opportunity",
+        "title":  "Problem + Opportunity",
         "items":  [
                       {
                           "key":  "text-03-problem-heading",
@@ -199,7 +199,7 @@ window.HABITAT_BASKETS_SECTIONS =
     },
     {
         "number":  "04",
-        "title":  "04 Research",
+        "title":  "Research",
         "items":  [
                       {
                           "key":  "text-04-subheading",
@@ -317,7 +317,7 @@ window.HABITAT_BASKETS_SECTIONS =
     },
     {
         "number":  "05",
-        "title":  "05 Design Drivers (CPD)",
+        "title":  "Design Drivers (CPD)",
         "items":  [
                       {
                           "key":  "text-05-description",
@@ -366,7 +366,7 @@ window.HABITAT_BASKETS_SECTIONS =
     },
     {
         "number":  "06",
-        "title":  "06 Process",
+        "title":  "Process",
         "items":  [
                       {
                           "key":  "text-06-stage1-heading",
@@ -508,7 +508,7 @@ window.HABITAT_BASKETS_SECTIONS =
     },
     {
         "number":  "07",
-        "title":  "07 Prototype + Build",
+        "title":  "Prototype + Build",
         "items":  [
                       {
                           "key":  "text-07-insights-heading",
@@ -590,7 +590,7 @@ window.HABITAT_BASKETS_SECTIONS =
     },
     {
         "number":  "08",
-        "title":  "08 Detailed Preliminary Design",
+        "title":  "Detailed Preliminary Design",
         "items":  [
                       {
                           "key":  "text-08-physical-heading",
@@ -780,7 +780,7 @@ window.HABITAT_BASKETS_SECTIONS =
     },
     {
         "number":  "09",
-        "title":  "09 Next Steps + Testing",
+        "title":  "Next Steps + Testing",
         "items":  [
                       {
                           "key":  "text-09-buildpaths-heading",
@@ -882,7 +882,7 @@ window.HABITAT_BASKETS_SECTIONS =
     },
     {
         "number":  "10",
-        "title":  "10 Links + Credits",
+        "title":  "Links + Credits",
         "items":  [
                       {
                           "key":  "text-10-links-heading",
@@ -895,7 +895,7 @@ window.HABITAT_BASKETS_SECTIONS =
                           "key":  "text-10-links",
                           "role":  "bullets",
                           "text":  [
-                                       "Structure Maker / Habitat Maker Prototype website: \u003ca href=\"https://wwgrove.github.io/Habitat-Maker-Prototype/\"\u003ehttps://wwgrove.github.io/Habitat-Maker-Prototype/\u003c/a\u003e"
+                                       "Structure Maker / Habitat Maker Prototype website: \u003ca href=\"https://wwgrove.github.io/Habitat-Maker-Prototype/\"\u003eOpen the Habitat Maker Prototype\u003c/a\u003e"
                                    ]
                       },
                       {

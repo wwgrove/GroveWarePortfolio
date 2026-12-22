@@ -721,7 +721,7 @@ function createHabitatMakerDemo(demo) {
   link.href = demo.src;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.textContent = demo.src;
+  link.textContent = demo.address;
   fallback.append(link, document.createTextNode("."));
 
   container.append(label, projectDemo, fallback);
@@ -1147,12 +1147,11 @@ function openProject(project) {
 
   const galleryHtml = hasGallery ? `
     <div class="footwear-gallery" aria-label="${project.title} images">
-      ${project.gallery.map((imageSrc, index) => `
+      ${project.gallery.map(imageSrc => `
         <figure class="footwear-gallery-item">
           <div class="footwear-image-frame">
-            ${imageMarkup(imageSrc, `alt="${project.title}, image ${index + 1}" loading="lazy" decoding="async"`, project.category === "footwear" ? "?v=2" : "")}
+            ${imageMarkup(imageSrc, `alt="${project.title} gallery image" loading="lazy" decoding="async"`, project.category === "footwear" ? "?v=2" : "")}
           </div>
-          <figcaption>${project.title} / ${String(index + 1).padStart(2, "0")}</figcaption>
         </figure>
       `).join("")}
     </div>` : "";
